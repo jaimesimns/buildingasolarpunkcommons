@@ -1,0 +1,895 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Style Guide · Building a Solarpunk Commons</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,600;0,800;1,300;1,800&family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,700;1,400&family=Gochi+Hand&display=swap" rel="stylesheet">
+
+<!-- =====================================================================
+     DESIGN TOKENS: the source of truth.
+     Every page builds from these variables. Never add raw values in pages.
+     ===================================================================== -->
+<style id="tokens">
+:root{
+  /* ---------- 1. Primitive palette (from the Canva slides, tuned) ---------- */
+  --lime-100:   #F3FAE6;  /* pale reading surface            */
+  --lime-300:   #D6FFA8;  /* signature lime (slides)         */
+  --leaf-500:   #86BE63;  /* mid leaf green (slides)         */
+  --forest-700: #155A12;  /* deep forest (slides)            */
+  --forest-800: #0F3D0C;  /* ink on light surfaces           */
+  --forest-850: #14401A;  /* dark-mode raised surface        */
+  --forest-900: #0B260A;  /* dark-mode page                  */
+  --moss-600:   #3A6B2A;  /* secondary text on light         */
+  --moss-200:   #A9D58A;  /* secondary text on dark          */
+  --navy-900:   #1B1F4A;  /* outline ink (nav pill, frames)  */
+  --sun-400:    #FFB956;  /* apricot: fills only, never text on light */
+  --sun-800:    #8A4A00;  /* apricot-family text on light    */
+  --plum-300:   #D3A6EB;
+  --plum-500:   #9B51B6;  /* slide purple                    */
+  --plum-600:   #7A3A94;
+  --plum-700:   #6A2E84;
+  --sky-300:    #8FD3EE;
+  --sky-400:    #7CC6E4;
+  --sky-700:    #1D5C78;
+
+  /* ---------- 2. Typography ---------- */
+  --font-display: "Montserrat", "Avenir Next", "Segoe UI", sans-serif;
+  --font-body: "Atkinson Hyperlegible Next", "Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif;
+  --font-marker: "Gochi Hand", "Comic Neue", cursive;   /* stickers & labels only */
+
+  --weight-light: 300;
+  --weight-regular: 400;
+  --weight-semibold: 600;
+  --weight-extrabold: 800;
+
+  --text-xs:   0.8125rem;                        /* 13px  captions, credits  */
+  --text-sm:   0.9375rem;                        /* 15px  UI, nav            */
+  --text-base: 1.0625rem;                        /* 17px  body               */
+  --text-lg:   1.25rem;                          /* 20px  lead paragraph     */
+  --text-xl:   clamp(1.375rem, 1.1rem + 1vw, 1.75rem);   /* h3            */
+  --text-2xl:  clamp(1.75rem, 1.2rem + 2.2vw, 2.75rem);  /* h2 / light lead-in */
+  --text-display: clamp(2.75rem, 1.4rem + 5.6vw, 5.5rem); /* h1 extrabold   */
+
+  --leading-tight: 1.02;
+  --leading-snug: 1.2;
+  --leading-body: 1.6;
+  --tracking-display: -0.03em;
+  --tracking-caps: 0.08em;
+  --measure: 66ch;
+
+  /* ---------- 3. Space (4px base) ---------- */
+  --space-1: 0.25rem;  /*  4 */
+  --space-2: 0.5rem;   /*  8 */
+  --space-3: 0.75rem;  /* 12 */
+  --space-4: 1rem;     /* 16 */
+  --space-5: 1.5rem;   /* 24 */
+  --space-6: 2rem;     /* 32 */
+  --space-7: 3rem;     /* 48 */
+  --space-8: 4rem;     /* 64 */
+  --space-9: 6rem;     /* 96 */
+  --space-10: 8rem;    /* 128 */
+  --gutter: clamp(1.25rem, 4vw, 3rem);
+  --page-max: 1200px;
+
+  /* ---------- 4. Shape ---------- */
+  --radius-sm: 10px;     /* inputs, checkboxes          */
+  --radius-md: 18px;     /* cards                       */
+  --radius-lg: 32px;     /* feature cards (slide 14)    */
+  --radius-xl: 56px;     /* section bands               */
+  --radius-pill: 999px;  /* buttons, nav, tags          */
+  --border-thin: 1.5px;
+  --border: 2px;
+  --border-strong: 3px;
+
+  /* Elevation: one per element, never border + wide shadow */
+  --shadow-blob:   0 22px 28px -14px rgb(11 38 10 / 0.45);
+  --shadow-raised: 0 10px 22px -12px rgb(11 38 10 / 0.35);
+
+  /* ---------- 5. Motion ---------- */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-fast: 140ms;
+  --dur: 260ms;
+  --dur-slow: 900ms;
+
+  /* ---------- 6. Semantic: LIGHT (default) ---------- */
+  --color-bg: var(--lime-100);
+  --color-surface: #FFFFFF;
+  --color-text: var(--forest-800);
+  --color-text-muted: var(--moss-600);
+  --color-heading: var(--forest-700);
+  --color-outline: var(--navy-900);
+  --color-border: color-mix(in srgb, var(--forest-800) 22%, transparent);
+  --color-action: var(--forest-700);
+  --color-action-hover: var(--forest-800);
+  --color-on-action: var(--lime-300);
+  --color-accent: var(--sun-400);
+  --color-on-accent: var(--forest-800);
+  --color-link: var(--forest-700);
+  --color-focus: var(--plum-600);
+  --color-error: #A3271B;
+  --color-gap-bg: #FFF4DE;
+  --color-gap-border: var(--sun-800);
+  --color-gap-text: var(--sun-800);
+
+  /* Section surfaces (the slides alternate lime, forest and pale) */
+  --section-lime-bg: var(--lime-300);
+  --section-lime-text: var(--forest-800);
+  --section-lime-muted: var(--moss-600);
+  --section-forest-bg: var(--forest-700);
+  --section-forest-text: var(--lime-300);
+  --section-forest-muted: var(--moss-200);
+  --section-pale-bg: var(--lime-100);
+  --section-pale-text: var(--forest-800);
+  --section-pale-muted: var(--moss-600);
+
+  /* Stations: fill = large surfaces · on = text on fill · ink = text-safe on light */
+  --station-repair-fill: var(--plum-600);  --station-repair-on: var(--lime-100);  --station-repair-ink: var(--plum-700);
+  --station-slow-fill:   var(--sun-400);   --station-slow-on:   var(--forest-800); --station-slow-ink:   var(--sun-800);
+  --station-seed-fill:   var(--forest-700);--station-seed-on:   var(--lime-300);  --station-seed-ink:   var(--forest-700);
+  --station-energy-fill: var(--sky-400);   --station-energy-on: var(--forest-800); --station-energy-ink: var(--sky-700);
+
+  color-scheme: light;
+}
+
+/* ---------- 7. Semantic: DARK (from slides 14–16, forest night) ---------- */
+[data-theme="dark"]{
+  --color-bg: var(--forest-900);
+  --color-surface: var(--forest-850);
+  --color-text: var(--lime-300);
+  --color-text-muted: var(--moss-200);
+  --color-heading: var(--lime-300);
+  --color-outline: var(--lime-300);
+  --color-border: color-mix(in srgb, var(--lime-300) 24%, transparent);
+  --color-action: var(--lime-300);
+  --color-action-hover: #E6FFC9;
+  --color-on-action: var(--forest-900);
+  --color-accent: var(--sun-400);
+  --color-on-accent: var(--forest-900);
+  --color-link: var(--lime-300);
+  --color-focus: var(--plum-300);
+  --color-error: #FF9C8A;
+  --color-gap-bg: #2E2A10;
+  --color-gap-border: var(--sun-400);
+  --color-gap-text: var(--sun-400);
+
+  --section-lime-bg: var(--forest-850);
+  --section-lime-text: var(--lime-300);
+  --section-lime-muted: var(--moss-200);
+  --section-forest-bg: #082006;
+  --section-forest-text: var(--lime-300);
+  --section-forest-muted: var(--moss-200);
+  --section-pale-bg: var(--forest-900);
+  --section-pale-text: var(--lime-300);
+  --section-pale-muted: var(--moss-200);
+
+  --station-repair-fill: var(--plum-300);  --station-repair-on: var(--forest-900); --station-repair-ink: var(--plum-300);
+  --station-slow-fill:   var(--sun-400);   --station-slow-on:   var(--forest-900); --station-slow-ink:   var(--sun-400);
+  --station-seed-fill:   var(--leaf-500);  --station-seed-on:   var(--forest-900); --station-seed-ink:   var(--leaf-500);
+  --station-energy-fill: var(--sky-300);   --station-energy-on: var(--forest-900); --station-energy-ink: var(--sky-300);
+
+  --shadow-blob:   0 22px 28px -14px rgb(0 0 0 / 0.6);
+  --shadow-raised: 0 10px 22px -12px rgb(0 0 0 / 0.55);
+  color-scheme: dark;
+}
+</style>
+
+<!-- =====================================================================
+     BASE + COMPONENTS (built only from tokens)
+     ===================================================================== -->
+<style>
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%; scroll-behavior:smooth; scroll-padding-top:var(--space-8)}
+body{
+  margin:0; background:var(--color-bg); color:var(--color-text);
+  font:var(--weight-regular) var(--text-base)/var(--leading-body) var(--font-body);
+  caret-color:var(--color-focus);
+  scrollbar-color: var(--color-text-muted) var(--color-bg);
+  transition: background-color var(--dur) var(--ease-out), color var(--dur) var(--ease-out);
+}
+::selection{background:var(--color-accent); color:var(--color-on-accent)}
+:focus-visible{outline:var(--border-strong) solid var(--color-focus); outline-offset:3px; border-radius:var(--radius-sm)}
+a{color:var(--color-link); text-decoration-thickness:var(--border-thin); text-underline-offset:0.22em}
+a:hover{text-decoration-thickness:var(--border)}
+img{max-width:100%; display:block}
+p{margin:0 0 var(--space-4); max-width:var(--measure); text-wrap:pretty}
+h1,h2,h3,h4{font-family:var(--font-display); color:var(--color-heading); margin:0; text-wrap:balance}
+h2{font-size:var(--text-2xl); font-weight:var(--weight-extrabold); line-height:var(--leading-snug); letter-spacing:-0.02em}
+h3{font-size:var(--text-xl); font-weight:var(--weight-semibold); line-height:var(--leading-snug)}
+code,kbd{font-family:ui-monospace, "SF Mono", Menlo, monospace; font-size:0.88em}
+@media (prefers-reduced-motion: reduce){ *{animation:none !important; transition:none !important; scroll-behavior:auto !important} }
+
+/* ---------- Layout ---------- */
+.wrap{max-width:var(--page-max); margin-inline:auto; padding-inline:var(--gutter)}
+.section{padding-block:var(--space-9)}
+.section--lime  {--bg:var(--section-lime-bg);   --fg:var(--section-lime-text);   --mut:var(--section-lime-muted)}
+.section--forest{--bg:var(--section-forest-bg); --fg:var(--section-forest-text); --mut:var(--section-forest-muted)}
+.section--pale  {--bg:var(--section-pale-bg);   --fg:var(--section-pale-text);   --mut:var(--section-pale-muted)}
+.section--lime,.section--forest,.section--pale{background:var(--bg); color:var(--fg)}
+.section--lime :is(h1,h2,h3,h4),.section--forest :is(h1,h2,h3,h4),.section--pale :is(h1,h2,h3,h4){color:var(--fg)}
+.section--forest a{color:var(--fg)}
+.band-top{border-top-left-radius:var(--radius-xl); border-top-right-radius:var(--radius-xl)}
+
+/* ---------- Type pairing: the light/extrabold signature ---------- */
+.lead-in{display:block; font-family:var(--font-display); font-weight:var(--weight-light); font-size:var(--text-2xl); line-height:var(--leading-snug); letter-spacing:-0.02em}
+.display{display:block; font-family:var(--font-display); font-weight:var(--weight-extrabold); font-size:var(--text-display); line-height:var(--leading-tight); letter-spacing:var(--tracking-display)}
+.lead{font-size:var(--text-lg); line-height:1.5}
+.caps{font-family:var(--font-display); font-size:var(--text-sm); font-weight:var(--weight-semibold); letter-spacing:var(--tracking-caps); text-transform:uppercase}
+.muted{color:var(--mut, var(--color-text-muted))}
+.vertical-label{writing-mode:vertical-rl; transform:rotate(180deg); font-family:var(--font-display); line-height:0.95; color:var(--station-slow-ink)}
+.vertical-label .lead-in{font-size:var(--text-2xl)}
+.vertical-label .display{font-size:clamp(2.5rem,5vw,4.5rem)}
+
+/* ---------- Brand lockup + nav ---------- */
+.lockup{font-family:var(--font-display); font-size:var(--text-sm); letter-spacing:0.02em; line-height:1.15; text-transform:uppercase; color:inherit; text-decoration:none}
+.lockup strong{display:block; font-weight:var(--weight-extrabold)}
+.pill-nav{display:flex; gap:var(--space-1); padding:var(--space-1); border:var(--border-strong) solid var(--color-outline); border-radius:var(--radius-pill); list-style:none; margin:0}
+.section--forest .pill-nav, .on-dark .pill-nav{--color-outline:var(--lime-300)}
+.pill-nav a{display:block; padding:var(--space-2) var(--space-4); border-radius:var(--radius-pill); font-family:var(--font-display); font-size:var(--text-sm); letter-spacing:0.04em; text-transform:uppercase; text-decoration:none; color:inherit; white-space:nowrap; transition:background-color var(--dur-fast) var(--ease-out)}
+.pill-nav a:hover{background:color-mix(in srgb, currentColor 10%, transparent)}
+.pill-nav a[aria-current="page"]{background:var(--color-action); color:var(--color-on-action); font-weight:var(--weight-extrabold)}
+.section--forest .pill-nav a[aria-current="page"]{background:var(--lime-300); color:var(--forest-800)}
+.menu-btn{inline-size:48px; block-size:48px; display:grid; place-items:center; background:none; border:0; color:inherit; cursor:pointer; border-radius:var(--radius-sm)}
+.site-header{display:flex; align-items:center; gap:var(--space-5); padding-block:var(--space-5)}
+.site-header .pill-nav{margin-inline:auto}
+@media (max-width:900px){ .site-header .pill-nav{display:none} .site-header .menu-btn{margin-left:auto} }
+
+/* ---------- Buttons ---------- */
+.btn{
+  --btn-bg:var(--color-action); --btn-fg:var(--color-on-action); --btn-bd:var(--color-action);
+  display:inline-flex; align-items:center; justify-content:center; gap:var(--space-2);
+  min-block-size:48px; padding:var(--space-3) var(--space-5);
+  font:var(--weight-extrabold) var(--text-sm)/1.1 var(--font-display); letter-spacing:0.04em; text-transform:uppercase; text-decoration:none;
+  color:var(--btn-fg); background:var(--btn-bg); border:var(--border) solid var(--btn-bd); border-radius:var(--radius-pill);
+  cursor:pointer; transition:transform var(--dur-fast) var(--ease-out), background-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
+}
+.btn:hover{--btn-bg:var(--color-action-hover); --btn-bd:var(--color-action-hover)}
+.btn:active{transform:translateY(1px) scale(0.98)}
+.btn[disabled],.btn[aria-disabled="true"]{opacity:0.45; cursor:not-allowed; transform:none}
+.btn--outline{--btn-bg:transparent; --btn-fg:var(--color-outline); --btn-bd:var(--color-outline)}
+.btn--outline:hover{--btn-bg:var(--color-outline); --btn-fg:var(--color-bg); --btn-bd:var(--color-outline)}
+.section--forest .btn{--btn-bg:var(--lime-300); --btn-fg:var(--forest-800); --btn-bd:var(--lime-300)}
+.section--forest .btn--outline{--btn-bg:transparent; --btn-fg:var(--lime-300); --btn-bd:var(--lime-300)}
+.btn--accent{--btn-bg:var(--color-accent); --btn-fg:var(--color-on-accent); --btn-bd:var(--color-accent)}
+.btn--accent:hover{--btn-bg:color-mix(in srgb, var(--color-accent) 85%, black); --btn-bd:transparent}
+.btn--sm{min-block-size:36px; padding:var(--space-2) var(--space-4); font-size:var(--text-xs)}
+.btn--station{--btn-bg:var(--st-fill); --btn-fg:var(--st-on); --btn-bd:var(--st-fill)}
+.btn--station:hover{--btn-bg:color-mix(in srgb, var(--st-fill) 85%, black); --btn-bd:transparent}
+[data-theme="dark"] .btn--station:hover{--btn-bg:color-mix(in srgb, var(--st-fill) 85%, white)}
+.btn-row{display:flex; flex-wrap:wrap; gap:var(--space-3); align-items:center}
+
+/* Station scope: set once, components read --st-* */
+.st-repair{--st-fill:var(--station-repair-fill); --st-on:var(--station-repair-on); --st-ink:var(--station-repair-ink)}
+.st-slow  {--st-fill:var(--station-slow-fill);   --st-on:var(--station-slow-on);   --st-ink:var(--station-slow-ink)}
+.st-seed  {--st-fill:var(--station-seed-fill);   --st-on:var(--station-seed-on);   --st-ink:var(--station-seed-ink)}
+.st-energy{--st-fill:var(--station-energy-fill); --st-on:var(--station-energy-on); --st-ink:var(--station-energy-ink)}
+
+/* ---------- Tags ---------- */
+.tag{display:inline-flex; align-items:center; gap:var(--space-1); padding:var(--space-1) var(--space-3); border-radius:var(--radius-pill); font:var(--weight-semibold) var(--text-xs)/1.3 var(--font-display); letter-spacing:0.02em; background:var(--st-fill, var(--color-accent)); color:var(--st-on, var(--color-on-accent))}
+.tag--outline{background:transparent; color:var(--st-ink, var(--color-text)); box-shadow:inset 0 0 0 var(--border-thin) currentColor}
+
+/* ---------- Inputs (worksheet-born) ---------- */
+.field{display:grid; gap:var(--space-2); max-width:34rem}
+.field label,.field legend{font:var(--weight-semibold) var(--text-sm)/1.3 var(--font-display); color:var(--color-heading)}
+.field .hint{font-size:var(--text-xs); color:var(--color-text-muted); margin:0}
+.input,.select,.textarea{
+  inline-size:100%; min-block-size:48px; padding:var(--space-3) var(--space-4);
+  font:var(--text-base)/1.4 var(--font-body); color:var(--color-text);
+  background:var(--color-surface); border:var(--border) solid var(--color-border); border-radius:var(--radius-sm);
+  transition:border-color var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out);
+}
+.textarea{min-block-size:7.5rem; resize:vertical}
+.input::placeholder,.textarea::placeholder{color:var(--color-text-muted); opacity:1}
+.input:hover,.select:hover,.textarea:hover{border-color:var(--color-text-muted)}
+.input:focus,.select:focus,.textarea:focus{outline:none; border-color:var(--color-focus); box-shadow:0 0 0 var(--border-strong) color-mix(in srgb, var(--color-focus) 30%, transparent)}
+.input[aria-invalid="true"]{border-color:var(--color-error)}
+.field .error{font-size:var(--text-xs); color:var(--color-error); margin:0; font-weight:700}
+.input:disabled{opacity:0.5; cursor:not-allowed}
+.select{appearance:none; background-image:linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(135deg, currentColor 50%, transparent 50%); background-position:calc(100% - 22px) 52%, calc(100% - 16px) 52%; background-size:6px 6px; background-repeat:no-repeat; padding-right:var(--space-7)}
+fieldset.field{border:0; padding:0; margin:0}
+.check{display:flex; align-items:flex-start; gap:var(--space-3); font-size:var(--text-base); cursor:pointer; padding-block:var(--space-1)}
+.check input{appearance:none; flex:none; inline-size:22px; block-size:22px; margin:2px 0 0; border:var(--border) solid var(--color-outline); border-radius:6px; background:var(--color-surface); display:grid; place-items:center; cursor:pointer; transition:background-color var(--dur-fast) var(--ease-out)}
+.check input[type="radio"]{border-radius:50%}
+.check input:checked{background:var(--color-action); border-color:var(--color-action)}
+.check input:checked::after{content:""; inline-size:11px; block-size:6px; border-left:2.5px solid var(--color-on-action); border-bottom:2.5px solid var(--color-on-action); transform:translateY(-1px) rotate(-45deg)}
+.check input[type="radio"]:checked::after{inline-size:8px; block-size:8px; border:0; border-radius:50%; background:var(--color-on-action); transform:none}
+
+/* ---------- Cards ---------- */
+.card{background:var(--color-surface); border-radius:var(--radius-md); padding:var(--space-6); box-shadow:var(--shadow-raised)}
+.station-card{display:flex; flex-direction:column; gap:var(--space-3); background:var(--color-surface); border-radius:var(--radius-md); padding:var(--space-6); border-top:0; box-shadow:var(--shadow-raised)}
+.station-card .icon{inline-size:56px; block-size:56px; border-radius:var(--radius-pill); display:grid; place-items:center; background:var(--st-fill); color:var(--st-on)}
+.station-card h3{color:var(--st-ink)}
+.question-card{background:var(--color-accent); color:var(--color-on-accent); border-radius:var(--radius-lg); padding:var(--space-4) var(--space-5) var(--space-6); max-width:22rem}
+.question-card .q{display:block; text-align:center; background:var(--lime-300); color:var(--forest-800); border-radius:var(--radius-pill); padding:var(--space-2) var(--space-4); font:var(--weight-extrabold) var(--text-xl)/1.2 var(--font-display); margin-bottom:var(--space-4)}
+.question-card p{font-family:var(--font-display); font-size:var(--text-base); line-height:1.35; margin:0 0 var(--space-3)}
+.question-card strong{font-weight:var(--weight-extrabold)}
+.quote{margin:0; padding:0; max-width:var(--measure)}
+.quote p{font:var(--weight-light) var(--text-xl)/1.4 var(--font-display); margin:0}
+.quote strong{font-weight:var(--weight-extrabold)}
+.quote footer{margin-top:var(--space-3); font-size:var(--text-sm); color:var(--mut, var(--color-text-muted))}
+
+/* ---------- Blob figure (organic image frame + curved caption) ---------- */
+.blob-figure{position:relative; margin:0; filter:drop-shadow(var(--shadow-blob))}
+.blob{
+  position:relative; aspect-ratio:6/5; overflow:hidden;
+  background:var(--color-gap-bg);
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 100' preserveAspectRatio='none'%3E%3Cpath d='M7,42 C5,20 26,6 53,9 C72,11 79,3 98,8 C116,13 119,36 113,54 C107,74 96,96 67,95 C41,94 31,84 17,78 C5,72 8,56 7,42Z'/%3E%3C/svg%3E") center/100% 100% no-repeat;
+          mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 100' preserveAspectRatio='none'%3E%3Cpath d='M7,42 C5,20 26,6 53,9 C72,11 79,3 98,8 C116,13 119,36 113,54 C107,74 96,96 67,95 C41,94 31,84 17,78 C5,72 8,56 7,42Z'/%3E%3C/svg%3E") center/100% 100% no-repeat;
+}
+.blob img{position:absolute; inset:0; inline-size:100%; block-size:100%; object-fit:cover}
+.blob .gap{position:absolute; inset:28% 18% auto; text-align:center}
+.blob-caption{position:absolute; inset:0; inline-size:100%; block-size:100%; pointer-events:none; overflow:visible}
+.blob-caption text{font-family:var(--font-display); font-size:3.3px; fill:currentColor}
+.blob-caption a{pointer-events:auto}
+.blob-figure figcaption.small{display:none; font-size:var(--text-xs); margin-top:var(--space-3)}
+@media (max-width:520px){ .blob-caption{display:none} .blob-figure figcaption.small{display:block} }
+
+/* ---------- Stickers ---------- */
+.sticker{display:inline-grid; place-items:center; position:relative; inline-size:var(--size, 120px); aspect-ratio:1; color:var(--color-accent); transition:transform var(--dur-slow) var(--ease-out)}
+.sticker:hover{transform:rotate(22.5deg)}
+.sticker svg{inline-size:100%; block-size:100%}
+.marker-label{display:inline-block; font-family:var(--font-marker); font-size:1.35rem; line-height:1; padding:var(--space-2) var(--space-4); border-radius:var(--radius-pill); background:var(--color-accent); color:var(--color-on-accent); transform:rotate(-4deg)}
+
+/* ---------- Rings (now → wildest dreams) ---------- */
+.rings{max-inline-size:440px; inline-size:100%}
+.rings text{font-family:var(--font-display); font-size:17px; letter-spacing:0.02em}
+
+/* ---------- Gap marker (bracketed placeholder) ---------- */
+.gap{display:inline-block; font-family:ui-monospace, "SF Mono", Menlo, monospace; font-size:0.82em; line-height:1.4; padding:0.15em 0.55em; color:var(--color-gap-text); background:var(--color-gap-bg); border:var(--border-thin) dashed var(--color-gap-border); border-radius:6px}
+
+/* =====================================================================
+   STYLE-GUIDE CHROME (prefixed .sg-, not part of the site system)
+   ===================================================================== */
+.sg-bar{position:sticky; top:0; z-index:10; background:color-mix(in srgb, var(--color-bg) 92%, transparent); backdrop-filter:blur(10px); border-bottom:var(--border-thin) solid var(--color-border)}
+.sg-bar .wrap{display:flex; align-items:center; gap:var(--space-4); min-block-size:60px}
+.sg-bar .title{font:var(--weight-extrabold) var(--text-sm)/1.2 var(--font-display); margin-right:auto}
+.sg-bar .title span{font-weight:var(--weight-light)}
+.sg-links{display:flex; gap:var(--space-4); font-size:var(--text-sm); font-family:var(--font-display)}
+.sg-links a{text-decoration:none; color:var(--color-text-muted)}
+.sg-links a:hover{color:var(--color-text)}
+@media (max-width:860px){ .sg-links{display:none} }
+.sg-section{padding-block:var(--space-8); border-bottom:var(--border-thin) solid var(--color-border)}
+.sg-head{margin-bottom:var(--space-6)}
+.sg-head p{color:var(--color-text-muted); margin-top:var(--space-3)}
+.sg-grid{display:grid; gap:var(--space-5); grid-template-columns:repeat(auto-fill, minmax(min(100%, 220px), 1fr))}
+.sg-grid--wide{grid-template-columns:repeat(auto-fill, minmax(min(100%, 320px), 1fr))}
+.sg-label{font:var(--weight-semibold) var(--text-xs)/1.3 var(--font-display); letter-spacing:var(--tracking-caps); text-transform:uppercase; color:var(--color-text-muted); margin:0 0 var(--space-3)}
+.sg-panel{background:var(--color-surface); border-radius:var(--radius-md); padding:var(--space-6); box-shadow:var(--shadow-raised)}
+.sg-note{font-size:var(--text-sm); color:var(--color-text-muted)}
+.sg-note strong{color:var(--color-text)}
+.swatch{border-radius:var(--radius-md); overflow:hidden; background:var(--color-surface); box-shadow:var(--shadow-raised)}
+.swatch .chip{block-size:96px; display:flex; align-items:flex-end; padding:var(--space-3); font:var(--weight-extrabold) var(--text-sm)/1 var(--font-display)}
+.swatch .meta{padding:var(--space-3) var(--space-4); font-size:var(--text-xs); line-height:1.5}
+.swatch .meta code{display:block; font-size:var(--text-xs)}
+.contrast{inline-size:100%; border-collapse:collapse; font-size:var(--text-sm)}
+.contrast th,.contrast td{text-align:left; padding:var(--space-3); border-bottom:var(--border-thin) solid var(--color-border); vertical-align:middle}
+.contrast th{font:var(--weight-semibold) var(--text-xs)/1.3 var(--font-display); letter-spacing:var(--tracking-caps); text-transform:uppercase; color:var(--color-text-muted)}
+.contrast .sample{display:inline-block; padding:var(--space-1) var(--space-3); border-radius:var(--radius-sm); font-weight:700}
+.contrast .num{font-variant-numeric:tabular-nums}
+.badge{font:var(--weight-extrabold) var(--text-xs)/1 var(--font-display); padding:var(--space-1) var(--space-2); border-radius:var(--radius-pill)}
+.badge.pass{background:var(--color-action); color:var(--color-on-action)}
+.badge.fail{background:var(--color-error); color:var(--color-surface)}
+.type-row{display:grid; grid-template-columns:150px 1fr; gap:var(--space-5); align-items:baseline; padding-block:var(--space-4); border-bottom:var(--border-thin) solid var(--color-border)}
+.type-row .sg-label{margin:0}
+@media (max-width:640px){ .type-row{grid-template-columns:1fr; gap:var(--space-2)} }
+.space-row{display:flex; align-items:center; gap:var(--space-4); font-size:var(--text-xs); font-variant-numeric:tabular-nums}
+.space-row .bar{block-size:14px; background:var(--color-accent); border-radius:3px}
+.space-row code{inline-size:90px}
+.radius-demo{block-size:84px; background:var(--lime-300); border:var(--border) solid var(--forest-700)}
+.do-dont{display:grid; grid-template-columns:1fr 1fr; gap:var(--space-5)}
+@media (max-width:720px){ .do-dont{grid-template-columns:1fr} }
+.do-dont > div{border-radius:var(--radius-md); padding:var(--space-5); background:var(--color-surface); box-shadow:var(--shadow-raised)}
+.do-dont h4{font-size:var(--text-sm); margin-bottom:var(--space-3)}
+.do-dont ul{margin:0; padding-left:1.1em; font-size:var(--text-sm)}
+.do-dont li{margin-bottom:var(--space-2)}
+pre.tokens{max-block-size:520px; overflow:auto; background:var(--forest-900); color:var(--lime-300); border-radius:var(--radius-md); padding:var(--space-5); font-size:var(--text-xs); line-height:1.6}
+.theme-toggle{display:inline-flex; align-items:center; gap:var(--space-2); white-space:nowrap; flex:none}
+
+/* ---------- Sample hero ---------- */
+.hero{padding-block:0 var(--space-9); overflow:hidden}
+.hero-grid{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.05fr); gap:var(--space-7); align-items:center; padding-top:var(--space-7)}
+@media (max-width:900px){ .hero-grid{grid-template-columns:1fr; gap:var(--space-6)} }
+.hero h1{color:var(--fg)}
+.hero .byline{margin-top:var(--space-6); font-family:var(--font-display); font-size:var(--text-base); line-height:1.4}
+.hero .byline strong{font-weight:var(--weight-extrabold); font-size:var(--text-lg)}
+.hero .byline small{display:block; font-size:var(--text-xs); color:var(--mut)}
+.hero .btn-row{margin-top:var(--space-6)}
+.hero-art{position:relative}
+.hero-art .sticker{position:absolute; --size:clamp(84px, 11vw, 140px); left:-4%; bottom:4%; z-index:2}
+.hero-art .marker-label{position:absolute; right:4%; top:2%; z-index:2}
+</style>
+</head>
+<body>
+
+<!-- ============ STYLE-GUIDE BAR ============ -->
+<div class="sg-bar">
+  <div class="wrap">
+    <div class="title">Solarpunk Commons <span>· Style guide v1</span></div>
+    <nav class="sg-links" aria-label="Style guide sections">
+      <a href="#hero">Hero</a><a href="#colour">Colour</a><a href="#type">Type</a><a href="#space">Space &amp; shape</a><a href="#components">Components</a><a href="#tokens-ref">Tokens</a>
+    </nav>
+    <button class="btn btn--outline btn--sm theme-toggle" type="button" id="themeToggle" aria-pressed="false">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6L19 19M5 19l1.4-1.4M17.6 6.4L19 5"/></svg>
+      <span id="themeLabel">Dark mode</span>
+    </button>
+  </div>
+</div>
+
+<main>
+
+<!-- ============ 1. SAMPLE HERO (real copy from the title slide) ============ -->
+<section class="section--lime hero" id="hero" aria-labelledby="hero-title">
+  <div class="wrap">
+    <header class="site-header">
+      <a class="lockup" href="#hero">Supported by <strong>The Plant</strong></a>
+      <ul class="pill-nav" aria-label="Main">
+        <li><a href="#hero" aria-current="page">Home</a></li>
+        <li><a href="#components">Repair profiles</a></li>
+        <li><a href="#components">Slow data</a></li>
+        <li><a href="#components">Seed library</a></li>
+        <li><a href="#components">Energy budgeting</a></li>
+      </ul>
+      <button class="menu-btn" type="button" aria-label="Open menu">
+        <svg width="34" height="26" viewBox="0 0 34 26" aria-hidden="true"><g fill="currentColor"><rect width="34" height="4.5" rx="2.25"/><rect y="10.75" width="34" height="4.5" rx="2.25"/><rect y="21.5" width="34" height="4.5" rx="2.25"/></g></svg>
+      </button>
+    </header>
+
+    <div class="hero-grid">
+      <div>
+        <h1 id="hero-title">
+          <span class="lead-in">Building a</span>
+          <span class="display">Solarpunk Commons:</span>
+          <span class="lead-in">Experimenting with a hands-on refusal lab</span>
+        </h1>
+        <p class="byline">
+          <strong>Jay Simons</strong>
+          <small>(they/them)</small>
+          ‘No &amp;’ : A Forum on Technological Refusal<br>
+          6 February 2026
+        </p>
+        <div class="btn-row">
+          <a class="btn" href="#components">View the slides</a>
+          <a class="btn btn--outline" href="#components">Worksheets</a>
+        </div>
+      </div>
+
+      <div class="hero-art">
+        <figure class="blob-figure">
+          <div class="blob">
+            <span class="gap">[commons city illustration · slide 14 · save as images/commons-city.jpg]</span>
+            <img src="images/commons-city.jpg" alt="[alt text: watercolour of a solarpunk city with solar roofs, gardens and a river]" onerror="this.remove()">
+          </div>
+          <svg class="blob-caption" viewBox="0 0 120 100" aria-hidden="true">
+            <path id="capPath" d="M36,99.6 C60,101.2 92,92 110.5,64" fill="none"/>
+            <text><textPath href="#capPath" startOffset="4%">[artist credit · title, year]</textPath></text>
+          </svg>
+          <figcaption class="small muted">[artist credit · title, year]</figcaption>
+        </figure>
+        <span class="sticker" aria-hidden="true">
+          <svg viewBox="0 0 100 100"><g stroke="currentColor" stroke-width="15" stroke-linecap="butt"><path d="M50 4v92M4 50h92M17.5 17.5l65 65M82.5 17.5l-65 65"/></g></svg>
+        </span>
+        <span class="marker-label">a commons?</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 2. DIRECTION ============ -->
+<section class="sg-section">
+  <div class="wrap">
+    <div class="sg-head">
+      <h2>Direction</h2>
+      <p>Your slides, refined. Built for a collaborator: credible research practice with zine warmth.</p>
+    </div>
+    <div class="do-dont">
+      <div>
+        <h4>Kept from the slides</h4>
+        <ul>
+          <li>The light/extrabold Montserrat pairing (“Building a / <b>Solarpunk Commons:</b>”).</li>
+          <li>Blob image frames with curving captions, asterisk suns, the now → wildest-dreams rings.</li>
+          <li>Lime, forest and pale sections alternating down the page.</li>
+          <li>Station colours: purple Repair, orange Slow Data, green Seed, plus sky blue for Energy.</li>
+          <li>The outlined pill nav and the “Supported by The Plant” lockup.</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Changed, and why</h4>
+        <ul>
+          <li>Orange is never text on lime (1.5:1). Orange now only fills: stickers, cards, buttons.</li>
+          <li>The purple is darkened so lime and white text on it pass contrast.</li>
+          <li>No justified body text; line length capped at 66 characters.</li>
+          <li>Long reading uses Atkinson Hyperlegible Next; Montserrat stays for headings, labels and UI.</li>
+          <li>The marker face is limited to stickers and labels.</li>
+          <li>Removed from the old page: eyebrow labels, “01/02” numbering, emoji icons, the cream-and-serif template look.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 3. COLOUR ============ -->
+<section class="sg-section" id="colour">
+  <div class="wrap">
+    <div class="sg-head">
+      <h2>Colour</h2>
+      <p>Primitives are the raw palette; pages use the semantic and station tokens, which swap automatically in dark mode.</p>
+    </div>
+
+    <p class="sg-label">Primitive palette</p>
+    <div class="sg-grid" id="primitiveSwatches"></div>
+
+    <p class="sg-label" style="margin-top:var(--space-7)">Stations</p>
+    <div class="sg-grid">
+      <div class="swatch st-repair"><div class="chip" style="background:var(--st-fill);color:var(--st-on)">Repair</div><div class="meta">Repair Dating Profiles<code>--station-repair-*</code></div></div>
+      <div class="swatch st-slow"><div class="chip" style="background:var(--st-fill);color:var(--st-on)">Slow Data</div><div class="meta">Slow Data Crafting<code>--station-slow-*</code></div></div>
+      <div class="swatch st-seed"><div class="chip" style="background:var(--st-fill);color:var(--st-on)">Seed</div><div class="meta">Seed &amp; Data Sovereignty<code>--station-seed-*</code></div></div>
+      <div class="swatch st-energy"><div class="chip" style="background:var(--st-fill);color:var(--st-on)">Energy</div><div class="meta">Energy Budgeting <span class="gap">proposed</span><code>--station-energy-*</code></div></div>
+    </div>
+
+    <p class="sg-label" style="margin-top:var(--space-7)">Section surfaces</p>
+    <div class="sg-grid sg-grid--wide">
+      <div class="section--lime" style="border-radius:var(--radius-md);padding:var(--space-5)"><strong class="caps">Lime</strong><p class="muted" style="margin:var(--space-2) 0 0">Heroes, title moments, stations.</p></div>
+      <div class="section--forest" style="border-radius:var(--radius-md);padding:var(--space-5)"><strong class="caps">Forest</strong><p class="muted" style="margin:var(--space-2) 0 0">Commons mapping, statements, footer.</p></div>
+      <div class="section--pale" style="border-radius:var(--radius-md);padding:var(--space-5);box-shadow:inset 0 0 0 var(--border-thin) var(--color-border)"><strong class="caps">Pale</strong><p class="muted" style="margin:var(--space-2) 0 0">Long reading: talk, plans, bibliography.</p></div>
+    </div>
+
+    <p class="sg-label" style="margin-top:var(--space-7)">Contrast check <span style="text-transform:none;letter-spacing:0">(recomputed live for the current theme)</span></p>
+    <div class="sg-panel" style="overflow-x:auto">
+      <table class="contrast" id="contrastTable">
+        <thead><tr><th>Pair</th><th>Sample</th><th>Ratio</th><th>AA body (4.5)</th></tr></thead>
+        <tbody></tbody>
+      </table>
+      <p class="sg-note" style="margin-top:var(--space-4)"><strong>The slide original:</strong> apricot <code>#FFB956</code> on lime <code>#D6FFA8</code> is 1.52:1. That's why apricot is fill-only.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 4. TYPE ============ -->
+<section class="sg-section" id="type">
+  <div class="wrap">
+    <div class="sg-head">
+      <h2>Typography</h2>
+      <p>Montserrat carries the voice: light for lead-ins, extrabold for the claim. Atkinson Hyperlegible Next carries long reading. Gochi Hand is for stickers only. <span class="gap">[stand-in for the worksheet marker face: swap in --font-marker once the Canva font is confirmed]</span></p>
+    </div>
+
+    <div class="sg-panel">
+      <div class="type-row"><p class="sg-label">Signature pairing</p>
+        <div><span class="lead-in">Why do we need to</span><span class="display" style="font-size:var(--text-2xl);font-size:clamp(2rem,1.2rem+3vw,3.5rem)">imagine the future?</span></div></div>
+      <div class="type-row"><p class="sg-label">Display · 800<br><code>--text-display</code></p><span class="display">Solarpunk</span></div>
+      <div class="type-row"><p class="sg-label">Lead-in · 300<br><code>--text-2xl</code></p><span class="lead-in">Our plan for today’s</span></div>
+      <div class="type-row"><p class="sg-label">H2 · 800<br><code>--text-2xl</code></p><h2>hands-on refusal lab?</h2></div>
+      <div class="type-row"><p class="sg-label">H3 · 600<br><code>--text-xl</code></p><h3>Right to Repair: Building a ‘Care-Full’ Circular Economy</h3></div>
+      <div class="type-row"><p class="sg-label">Caps label · 600<br><code>.caps</code></p><span class="caps">Building systems for a more equitable future</span></div>
+      <div class="type-row"><p class="sg-label">Lead · body<br><code>--text-lg</code></p><p class="lead" style="margin:0">Refusal is like any skill - something that needs to be practiced.</p></div>
+      <div class="type-row"><p class="sg-label">Body · 400<br><code>--text-base</code></p><p style="margin:0">Refusal can be revolutionary, and quiet refusal is often a matter of safety; we also need to recognize our privilege and use our almost overabundance of safety to speak out. Many of us have more agency and power to initiate change than we realize, often because we don’t practice our refusal skills to see the real boundaries of where our refusal could go.</p></div>
+      <div class="type-row"><p class="sg-label">Caption<br><code>--text-xs</code></p><p class="muted" style="margin:0;font-size:var(--text-xs)">The bamboo architecture of IBUKU in Bali, Indonesia</p></div>
+      <div class="type-row"><p class="sg-label">Marker · labels<br><code>--font-marker</code></p><span><span class="marker-label">gaining capacity, one refusal at a time</span></span></div>
+    </div>
+
+    <div class="do-dont" style="margin-top:var(--space-6)">
+      <div><h4>Do</h4><ul>
+        <li>Pair one light line with one extrabold line; never two extrabold lines stacked with nothing between.</li>
+        <li>Left-align body; keep it within <code>--measure</code> (66ch).</li>
+        <li>Use bold inside paragraphs for the key phrase, as the slides do.</li>
+      </ul></div>
+      <div><h4>Don't</h4><ul>
+        <li>Justify paragraphs.</li>
+        <li>Set apricot text on lime or leaf.</li>
+        <li>Use the marker face for headings, buttons or paragraphs.</li>
+      </ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 5. SPACE & SHAPE ============ -->
+<section class="sg-section" id="space">
+  <div class="wrap">
+    <div class="sg-head"><h2>Space, shape &amp; motion</h2><p>A 4px base. Tight inside groups, generous between them, more space above a heading than below it.</p></div>
+    <div class="sg-grid sg-grid--wide">
+      <div class="sg-panel">
+        <p class="sg-label">Spacing scale</p>
+        <div id="spaceScale" style="display:grid;gap:var(--space-2)"></div>
+      </div>
+      <div class="sg-panel">
+        <p class="sg-label">Corners</p>
+        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:var(--space-4)">
+          <div><div class="radius-demo" style="border-radius:var(--radius-sm)"></div><p class="sg-note">sm 10 · inputs</p></div>
+          <div><div class="radius-demo" style="border-radius:var(--radius-md)"></div><p class="sg-note">md 18 · cards</p></div>
+          <div><div class="radius-demo" style="border-radius:var(--radius-lg)"></div><p class="sg-note">lg 32 · feature</p></div>
+          <div><div class="radius-demo" style="border-radius:var(--radius-xl) var(--radius-xl) 0 0"></div><p class="sg-note">xl 56 · bands</p></div>
+          <div><div class="radius-demo" style="border-radius:var(--radius-pill);block-size:48px"></div><p class="sg-note">pill · controls</p></div>
+        </div>
+      </div>
+      <div class="sg-panel">
+        <p class="sg-label">Elevation &amp; motion</p>
+        <p class="sg-note"><strong>Raised</strong> (<code>--shadow-raised</code>) for cards; <strong>blob</strong> (<code>--shadow-blob</code>) for image frames. One per element, never stacked on a border.</p>
+        <p class="sg-note"><strong>Motion:</strong> <code>--ease-out</code> at 140/260 ms for controls. The one authored moment: the asterisk sun turns a sixteenth when hovered. Everything stops under reduced-motion.</p>
+        <span class="sticker" style="--size:72px" aria-hidden="true"><svg viewBox="0 0 100 100"><g stroke="currentColor" stroke-width="15"><path d="M50 4v92M4 50h92M17.5 17.5l65 65M82.5 17.5l-65 65"/></g></svg></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 6. COMPONENTS ============ -->
+<section class="sg-section" id="components">
+  <div class="wrap">
+    <div class="sg-head"><h2>Components</h2><p>Copy written into components is your own, taken from the slides and worksheets.</p></div>
+
+    <!-- Buttons -->
+    <p class="sg-label">Buttons</p>
+    <div class="sg-panel">
+      <div class="btn-row">
+        <button class="btn" type="button">View the slides</button>
+        <button class="btn btn--outline" type="button">Worksheets</button>
+        <button class="btn btn--accent" type="button">Let’s plan a city together!</button>
+        <button class="btn btn--sm" type="button">Small</button>
+        <button class="btn" type="button" disabled>Disabled</button>
+      </div>
+      <div class="btn-row" style="margin-top:var(--space-5)">
+        <a class="btn btn--station st-repair" href="#components">Repair dating profiles</a>
+        <a class="btn btn--station st-slow" href="#components">Slow data crafting</a>
+        <a class="btn btn--station st-seed" href="#components">Seed &amp; data sovereignty</a>
+        <a class="btn btn--station st-energy" href="#components">Energy budgeting</a>
+      </div>
+      <p class="sg-note" style="margin-top:var(--space-4)">48px minimum height. Hover darkens, press nudges 1px, focus shows a 3px plum ring.</p>
+    </div>
+
+    <!-- Nav on forest -->
+    <p class="sg-label" style="margin-top:var(--space-7)">Navigation on forest</p>
+    <div class="section--forest" style="border-radius:var(--radius-md);padding:var(--space-4) var(--space-5)">
+      <header class="site-header" style="padding:0">
+        <a class="lockup" href="#hero">Supported by <strong>The Plant</strong></a>
+        <ul class="pill-nav" aria-label="Example">
+          <li><a href="#hero" aria-current="page">Solarpunk</a></li>
+          <li><a href="#components">Repair profiles</a></li>
+          <li><a href="#components">Slow data</a></li>
+          <li><a href="#components">Seed library</a></li>
+        </ul>
+        <button class="menu-btn" type="button" aria-label="Open menu"><svg width="30" height="23" viewBox="0 0 34 26" aria-hidden="true"><g fill="var(--sun-400)"><rect width="34" height="4.5" rx="2.25"/><rect y="10.75" width="34" height="4.5" rx="2.25"/><rect y="21.5" width="34" height="4.5" rx="2.25"/></g></svg></button>
+      </header>
+    </div>
+
+    <!-- Inputs -->
+    <p class="sg-label" style="margin-top:var(--space-7)">Inputs <span style="text-transform:none;letter-spacing:0">(from the Repair Dating Profile worksheet)</span></p>
+    <div class="sg-panel">
+      <div class="sg-grid sg-grid--wide" style="align-items:start">
+        <div style="display:grid;gap:var(--space-5)">
+          <div class="field">
+            <label for="headline">A Catchy Headline</label>
+            <input class="input" id="headline" placeholder="i.e. Loyal Laptop Needs Power Supply CPR">
+          </div>
+          <div class="field">
+            <label for="brand">Brand</label>
+            <input class="input" id="brand" aria-invalid="true" aria-describedby="brand-err" value="">
+            <p class="error" id="brand-err">[error message example: add the brand so helpers can find parts]</p>
+          </div>
+          <div class="field">
+            <label for="grade">Give your object an ease of repair grade.</label>
+            <select class="select" id="grade">
+              <option>A = 10 - 30 minutes</option><option>B = 30 - 60 minutes</option><option>C = 60 - 120 minutes</option><option>D = 120+ minutes</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="story">Your Object’s Story</label>
+            <p class="hint">help others care about the object’s repair</p>
+            <textarea class="textarea" id="story"></textarea>
+          </div>
+          <div class="field">
+            <label for="dis">Disabled</label>
+            <input class="input" id="dis" disabled value="Model/serial number">
+          </div>
+        </div>
+        <fieldset class="field">
+          <legend>Barriers to Repair</legend>
+          <p class="hint">Check all that apply and add notes beside the questions:</p>
+          <label class="check"><input type="checkbox" checked> Proprietary screws/tools</label>
+          <label class="check"><input type="checkbox"> Proprietary software</label>
+          <label class="check"><input type="checkbox" checked> Glued together/can't open</label>
+          <label class="check"><input type="checkbox"> No repair manual available</label>
+          <label class="check"><input type="checkbox"> Don't know where to start</label>
+          <p class="hint" style="margin-top:var(--space-4)">Power source:</p>
+          <label class="check"><input type="radio" name="power" checked> Battery</label>
+          <label class="check"><input type="radio" name="power"> Plug-in</label>
+          <label class="check"><input type="radio" name="power"> Manual</label>
+        </fieldset>
+      </div>
+    </div>
+
+    <!-- Cards -->
+    <p class="sg-label" style="margin-top:var(--space-7)">Station cards</p>
+    <div class="sg-grid">
+      <article class="station-card st-repair">
+        <span class="icon" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg></span>
+        <h3>Repair Dating Profiles</h3>
+        <p style="margin:0">Give one of these objects a voice by creating a "repair profile" for it.</p>
+        <span><span class="tag">Worksheet</span></span>
+      </article>
+      <article class="station-card st-slow">
+        <span class="icon" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="6" cy="17" r="2"/><circle cx="12" cy="11" r="2"/><circle cx="18" cy="6" r="2"/><path d="M7.5 15.5l3-3M13.5 9.5l3-2M3 21h18"/></svg></span>
+        <h3>Slow Data Crafting</h3>
+        <p style="margin:0">Experience data at the speed of attention rather than computation.</p>
+        <span><span class="tag">Worksheet</span></span>
+      </article>
+      <article class="station-card st-seed">
+        <span class="icon" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 21v-8"/><path d="M12 13c0-4 3-7 8-7 0 4-3 7-8 7z"/><path d="M12 15c0-3-2.5-5.5-7-5.5 0 3 2.5 5.5 7 5.5z"/></svg></span>
+        <h3>Seed &amp; Data Sovereignty</h3>
+        <p style="margin:0">Seeds as a stand-in for data, to talk about Indigenous data sovereignty.</p>
+        <span><span class="tag">Worksheet</span></span>
+      </article>
+      <article class="station-card st-energy">
+        <span class="icon" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></span>
+        <h3>Energy Budgeting</h3>
+        <p style="margin:0">Prototyping 'low(er)-power' digital tools in place of unnecessarily high-powered alternatives.</p>
+        <span><span class="tag tag--outline">[worksheet to add]</span></span>
+      </article>
+    </div>
+    <p class="sg-note" style="margin-top:var(--space-3)">On a page, lay stations out with varied sizes or as a sequence, not as four identical tiles in a row. The grid here is for reference only.</p>
+
+    <!-- Question card, quote, rings, stickers -->
+    <p class="sg-label" style="margin-top:var(--space-7)">Feature pieces</p>
+    <div class="section--forest" style="border-radius:var(--radius-lg);padding:var(--space-7) var(--space-6)">
+      <div class="sg-grid sg-grid--wide" style="align-items:center">
+        <div class="question-card">
+          <span class="q">a commons?</span>
+          <p><strong>Shared knowledge and co-creation</strong> of governance and environmental systems are one of the core values of solarpunk.</p>
+          <p style="margin:0"><strong>Let’s plan a city together!</strong></p>
+        </div>
+        <svg class="rings" viewBox="0 0 400 400" role="img" aria-label="Concentric rings: now, in the near future, in the far future, in our wildest dreams">
+          <defs>
+            <path id="r1" d="M 28,200 A 172,172 0 0 1 372,200"/>
+            <path id="r2" d="M 73,200 A 127,127 0 0 1 327,200"/>
+            <path id="r3" d="M 117,200 A 83,83 0 0 1 283,200"/>
+          </defs>
+          <circle cx="200" cy="200" r="194" fill="var(--lime-300)"/>
+          <circle cx="200" cy="200" r="150" fill="var(--plum-600)"/>
+          <circle cx="200" cy="200" r="106" fill="var(--sun-400)"/>
+          <circle cx="200" cy="200" r="62"  fill="var(--forest-700)"/>
+          <text fill="var(--plum-700)"><textPath href="#r1" startOffset="50%" text-anchor="middle">in our wildest dreams</textPath></text>
+          <text fill="var(--lime-100)"><textPath href="#r2" startOffset="50%" text-anchor="middle">in the far future</textPath></text>
+          <text fill="var(--forest-800)"><textPath href="#r3" startOffset="50%" text-anchor="middle">in the near future</textPath></text>
+          <text x="200" y="206" text-anchor="middle" fill="var(--lime-300)">now</text>
+        </svg>
+      </div>
+    </div>
+
+    <div class="sg-grid sg-grid--wide" style="margin-top:var(--space-6);align-items:center">
+      <div class="sg-panel">
+        <p class="sg-label">Quote</p>
+        <blockquote class="quote">
+          <p>"Solarpunk is more concerned with <strong>delivering the practical things</strong> that you can do on route to a better world, rather than the gestural things."</p>
+          <footer>Jay Springett</footer>
+        </blockquote>
+      </div>
+      <div class="sg-panel" style="display:flex;align-items:center;gap:var(--space-6)">
+        <div class="vertical-label" aria-label="What is SOLARPUNK?"><span class="lead-in">What is</span><span class="display">SOLARPUNK?</span></div>
+        <div>
+          <p class="sg-label">Vertical label</p>
+          <p class="sg-note">From slide 9. Rotated section titles in station ink. Use once per page, beside dense content.</p>
+          <p class="sg-label" style="margin-top:var(--space-5)">Stickers</p>
+          <div class="btn-row">
+            <span class="sticker" style="--size:64px" aria-hidden="true"><svg viewBox="0 0 100 100"><g stroke="currentColor" stroke-width="15"><path d="M50 4v92M4 50h92M17.5 17.5l65 65M82.5 17.5l-65 65"/></g></svg></span>
+            <span class="marker-label">by Lemon</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Gap marker -->
+    <p class="sg-label" style="margin-top:var(--space-7)">Gap marker</p>
+    <div class="sg-panel">
+      <p style="margin:0">Content still to come is marked, never invented: <span class="gap">[Energy Budgeting activity plan — to add]</span></p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 7. TOKEN REFERENCE ============ -->
+<section class="sg-section" id="tokens-ref">
+  <div class="wrap">
+    <div class="sg-head" style="display:flex;flex-wrap:wrap;align-items:end;gap:var(--space-4);justify-content:space-between">
+      <div><h2>Token reference</h2><p>This block is the source of truth. Copy it into every page's stylesheet.</p></div>
+      <button class="btn btn--sm" type="button" id="copyTokens">Copy tokens</button>
+    </div>
+    <pre class="tokens" id="tokenDump"></pre>
+  </div>
+</section>
+
+<footer class="section--forest band-top" style="padding-block:var(--space-7)">
+  <div class="wrap">
+    <a class="lockup" href="#hero" style="color:var(--fg)">Supported by <strong>The Plant</strong></a>
+    <p class="muted" style="margin-top:var(--space-4);font-size:var(--text-sm)">Style guide v1 for Building a Solarpunk Commons. Palette, type and shapes derived from the Canva slides.</p>
+  </div>
+</footer>
+</main>
+
+<script>
+(function(){
+  const root = document.documentElement;
+  const cs = () => getComputedStyle(root);
+  const val = n => cs().getPropertyValue(n).trim();
+
+  /* --- theme --- */
+  let stored = null; try { stored = localStorage.getItem('sg-theme'); } catch(e){}
+  const prefersDark = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches;
+  setTheme(stored || (prefersDark ? 'dark' : 'light'));
+  document.getElementById('themeToggle').addEventListener('click', () => {
+    setTheme(root.dataset.theme === 'dark' ? 'light' : 'dark');
+  });
+  function setTheme(t){
+    root.dataset.theme = t;
+    try { localStorage.setItem('sg-theme', t); } catch(e){}
+    document.getElementById('themeToggle').setAttribute('aria-pressed', t === 'dark');
+    document.getElementById('themeLabel').textContent = t === 'dark' ? 'Light mode' : 'Dark mode';
+    requestAnimationFrame(renderContrast);
+  }
+
+  /* --- colour helpers --- */
+  const probe = document.createElement('span'); probe.style.display='none'; document.body.appendChild(probe);
+  function rgb(cssColor){
+    probe.style.color = ''; probe.style.color = cssColor;
+    const m = getComputedStyle(probe).color.match(/[\d.]+/g).map(Number);
+    if (m.length >= 4 && getComputedStyle(probe).color.startsWith('color(')) return m.slice(0,3).map(x=>x*255);
+    return m.slice(0,3);
+  }
+  function lum([r,g,b]){ const f=c=>{c/=255;return c<=0.03928?c/12.92:Math.pow((c+0.055)/1.055,2.4)}; return 0.2126*f(r)+0.7152*f(g)+0.0722*f(b); }
+  function ratio(a,b){ const [x,y]=[lum(rgb(a)),lum(rgb(b))].sort((p,q)=>q-p); return (x+0.05)/(y+0.05); }
+  const hex = c => '#'+rgb(c).map(n=>Math.round(n).toString(16).padStart(2,'0')).join('').toUpperCase();
+
+  /* --- primitive swatches --- */
+  const prims = [
+    ['--lime-100','pale surface'],['--lime-300','signature lime'],['--leaf-500','leaf'],['--forest-700','forest'],
+    ['--forest-800','ink'],['--forest-900','night'],['--navy-900','outline'],['--sun-400','apricot · fill only'],
+    ['--sun-800','apricot ink'],['--plum-600','plum'],['--plum-300','plum · dark mode'],['--sky-400','sky · proposed']
+  ];
+  document.getElementById('primitiveSwatches').innerHTML = prims.map(([n,role]) => {
+    const fg = ratio(`var(${n})`, '#0F3D0C') >= ratio(`var(${n})`, '#F3FAE6') ? 'var(--forest-800)' : 'var(--lime-100)';
+    return `<div class="swatch"><div class="chip" style="background:var(${n});color:${fg}">Aa</div><div class="meta">${role}<code>${n}</code><code>${hex(`var(${n})`)}</code></div></div>`;
+  }).join('');
+
+  /* --- contrast table (semantic pairs, current theme) --- */
+  const pairs = [
+    ['Body text on page','--color-text','--color-bg'],
+    ['Muted text on page','--color-text-muted','--color-bg'],
+    ['Body text on card','--color-text','--color-surface'],
+    ['Text on lime section','--section-lime-text','--section-lime-bg'],
+    ['Muted on lime section','--section-lime-muted','--section-lime-bg'],
+    ['Text on forest section','--section-forest-text','--section-forest-bg'],
+    ['Muted on forest section','--section-forest-muted','--section-forest-bg'],
+    ['Button label','--color-on-action','--color-action'],
+    ['Text on apricot','--color-on-accent','--color-accent'],
+    ['Repair on fill','--station-repair-on','--station-repair-fill'],
+    ['Slow Data on fill','--station-slow-on','--station-slow-fill'],
+    ['Seed on fill','--station-seed-on','--station-seed-fill'],
+    ['Energy on fill','--station-energy-on','--station-energy-fill'],
+    ['Repair ink on card','--station-repair-ink','--color-surface'],
+    ['Slow Data ink on card','--station-slow-ink','--color-surface'],
+    ['Energy ink on card','--station-energy-ink','--color-surface'],
+  ];
+  function renderContrast(){
+    document.querySelector('#contrastTable tbody').innerHTML = pairs.map(([label,fg,bg]) => {
+      const r = ratio(`var(${fg})`, `var(${bg})`);
+      return `<tr><td>${label}<br><code class="sg-note">${fg} / ${bg}</code></td>
+        <td><span class="sample" style="color:var(${fg});background:var(${bg})">Refusal &amp;</span></td>
+        <td class="num">${r.toFixed(2)}:1</td>
+        <td><span class="badge ${r>=4.5?'pass':'fail'}">${r>=4.5?'Pass':'Fail'}</span></td></tr>`;
+    }).join('');
+  }
+  renderContrast();
+
+  /* --- spacing scale --- */
+  document.getElementById('spaceScale').innerHTML = [1,2,3,4,5,6,7,8,9,10].map(i =>
+    `<div class="space-row"><code>--space-${i}</code><span class="bar" style="inline-size:var(--space-${i})"></span><span>${val('--space-'+i)}</span></div>`).join('');
+
+  /* --- token dump + copy --- */
+  const tokenText = document.getElementById('tokens').textContent.trim();
+  document.getElementById('tokenDump').textContent = tokenText;
+  document.getElementById('copyTokens').addEventListener('click', async e => {
+    try { await navigator.clipboard.writeText(tokenText); e.target.textContent = 'Copied'; }
+    catch(err){ e.target.textContent = 'Select the block below to copy'; }
+    setTimeout(() => e.target.textContent = 'Copy tokens', 2200);
+  });
+})();
+</script>
+</body>
+</html>

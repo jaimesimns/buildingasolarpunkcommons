@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Building a Solarpunk Commons · Experimenting with a hands-on refusal lab</title>
+<meta name="description" content="A participatory workshop that transforms technological refusal into an embodied practice. ‘No &amp;’ : A Forum on Technological Refusal, 6 February 2026.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,600;0,800;1,300;1,800&family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,700;1,400&family=Gochi+Hand&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tokens.css">
+<script>
+  /* Theme before paint: saved choice, else the visitor's system setting */
+  (function(){ var t=null; try{t=localStorage.getItem('rl-theme')}catch(e){}
+    if(!t && window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches) t='dark';
+    document.documentElement.dataset.theme = t || 'light'; })();
+</script>
+<style>
+/* ===== Base (all values from tokens.css) ===== */
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%; scroll-behavior:smooth; scroll-padding-top:var(--space-6)}
+body{margin:0; background:var(--color-bg); color:var(--color-text); font:var(--weight-regular) var(--text-base)/var(--leading-body) var(--font-body); caret-color:var(--color-focus); scrollbar-color:var(--color-text-muted) var(--color-bg)}
+::selection{background:var(--color-accent); color:var(--color-on-accent)}
+:focus-visible{outline:var(--border-strong) solid var(--color-focus); outline-offset:3px; border-radius:var(--radius-sm)}
+a{color:inherit; text-decoration-thickness:var(--border-thin); text-underline-offset:0.22em}
+a:hover{text-decoration-thickness:var(--border)}
+img{max-width:100%; display:block}
+p{margin:0 0 var(--space-4); max-width:var(--measure); text-wrap:pretty}
+ul,ol{max-width:var(--measure)}
+h1,h2,h3,h4{font-family:var(--font-display); color:inherit; margin:0; text-wrap:balance}
+h2{font-size:var(--text-2xl); font-weight:var(--weight-extrabold); line-height:var(--leading-snug); letter-spacing:-0.02em}
+h3{font-size:var(--text-xl); font-weight:var(--weight-semibold); line-height:var(--leading-snug); margin-bottom:var(--space-3)}
+h4{font-size:var(--text-base); font-weight:var(--weight-extrabold); margin:var(--space-6) 0 var(--space-2)}
+strong,b{font-weight:700}
+code{font-family:ui-monospace,"SF Mono",Menlo,monospace; font-size:0.9em}
+@media (prefers-reduced-motion: reduce){ *{animation:none!important; transition:none!important; scroll-behavior:auto!important} }
+.skip{position:absolute; left:-999px; top:var(--space-2); background:var(--color-action); color:var(--color-on-action); padding:var(--space-2) var(--space-4); border-radius:var(--radius-pill); z-index:50}
+.skip:focus{left:var(--space-4)}
+
+/* ===== Layout ===== */
+.wrap{max-width:var(--page-max); margin-inline:auto; padding-inline:var(--gutter)}
+.section{padding-block:var(--space-9)}
+.section--lime  {--bg:var(--section-lime-bg);   --fg:var(--section-lime-text);   --mut:var(--section-lime-muted)}
+.section--forest{--bg:var(--section-forest-bg); --fg:var(--section-forest-text); --mut:var(--section-forest-muted); --color-outline:var(--lime-300)}
+.section--pale  {--bg:var(--section-pale-bg);   --fg:var(--section-pale-text);   --mut:var(--section-pale-muted)}
+.section--lime,.section--forest,.section--pale{background:var(--bg); color:var(--fg)}
+.band-top{border-top-left-radius:var(--radius-xl); border-top-right-radius:var(--radius-xl)}
+.split{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:var(--space-8); align-items:center}
+.split--top{align-items:start}
+@media (max-width:900px){ .split{grid-template-columns:1fr; gap:var(--space-6)} }
+.stack > * + *{margin-top:var(--space-5)}
+
+/* ===== Type ===== */
+.lead-in{display:block; font-family:var(--font-display); font-weight:var(--weight-light); font-size:var(--text-2xl); line-height:var(--leading-snug); letter-spacing:-0.02em}
+.display{display:block; font-family:var(--font-display); font-weight:var(--weight-extrabold); font-size:var(--text-display); line-height:var(--leading-tight); letter-spacing:var(--tracking-display)}
+.display--md{font-size:clamp(2.25rem,1.3rem + 3.6vw,4rem)}
+.lead{font-size:var(--text-lg); line-height:1.5}
+.caps{font-family:var(--font-display); font-size:var(--text-sm); font-weight:var(--weight-extrabold); letter-spacing:var(--tracking-caps); text-transform:uppercase; font-style:italic}
+.muted{color:var(--mut, var(--color-text-muted))}
+.small{font-size:var(--text-xs)}
+.connect{font-style:italic}  /* connective text written for the site, not from the original materials */
+.vertical-label{writing-mode:vertical-rl; transform:rotate(180deg); font-family:var(--font-display); line-height:0.95; color:var(--station-slow-ink); flex:none}
+.vertical-label .display{font-size:clamp(3rem,6vw,5.25rem)}
+.vertical-label .lead-in{font-size:clamp(2rem,3.4vw,3rem)}
+
+/* ===== Header / nav ===== */
+.site-header{display:flex; align-items:center; gap:var(--space-5); padding-block:var(--space-5)}
+.lockup{font-family:var(--font-display); font-size:var(--text-sm); letter-spacing:0.02em; line-height:1.15; text-transform:uppercase; text-decoration:none; flex:none}
+.lockup strong{display:block; font-weight:var(--weight-extrabold)}
+.pill-nav{display:flex; gap:var(--space-1); padding:var(--space-1); border:var(--border-strong) solid var(--color-outline); border-radius:var(--radius-pill); list-style:none; margin:0 auto; max-width:none}
+.pill-nav a{display:block; padding:var(--space-2) var(--space-4); border-radius:var(--radius-pill); font-family:var(--font-display); font-size:var(--text-sm); letter-spacing:0.04em; text-transform:uppercase; text-decoration:none; white-space:nowrap; transition:background-color var(--dur-fast) var(--ease-out)}
+.pill-nav a:hover{background:color-mix(in srgb, currentColor 10%, transparent)}
+.pill-nav a[aria-current="true"]{background:var(--color-action); color:var(--color-on-action); font-weight:var(--weight-extrabold)}
+.header-actions{display:flex; align-items:center; gap:var(--space-2); flex:none}
+.icon-btn{inline-size:48px; block-size:48px; display:grid; place-items:center; background:none; border:0; color:inherit; cursor:pointer; border-radius:var(--radius-pill)}
+.icon-btn:hover{background:color-mix(in srgb, currentColor 10%, transparent)}
+.menu-btn{display:none}
+.mobile-nav{display:none}
+@media (max-width:1080px){
+  .site-header .pill-nav{display:none}
+  .header-actions{margin-left:auto}
+  .menu-btn{display:grid}
+  .mobile-nav.open{display:block; padding-bottom:var(--space-5)}
+  .mobile-nav ul{list-style:none; margin:0; padding:0; display:grid; gap:var(--space-1)}
+  .mobile-nav a{display:block; padding:var(--space-3) var(--space-4); border-radius:var(--radius-pill); font-family:var(--font-display); font-weight:var(--weight-semibold); text-transform:uppercase; letter-spacing:0.04em; text-decoration:none; font-size:var(--text-sm)}
+  .mobile-nav a:hover{background:color-mix(in srgb, currentColor 10%, transparent)}
+}
+@media (max-width:560px){ .header-actions .btn .long{display:none} .site-header{gap:var(--space-3)} .header-actions{gap:0} .header-actions .icon-btn{inline-size:44px; block-size:44px} }
+@media (min-width:561px){ .header-actions .btn .short{display:none} }
+
+/* ===== Buttons & tags ===== */
+.btn{--btn-bg:var(--color-action); --btn-fg:var(--color-on-action); --btn-bd:var(--color-action);
+  display:inline-flex; align-items:center; justify-content:center; gap:var(--space-2); min-block-size:48px; padding:var(--space-3) var(--space-5);
+  font:var(--weight-extrabold) var(--text-sm)/1.1 var(--font-display); letter-spacing:0.04em; text-transform:uppercase; text-decoration:none; white-space:nowrap;
+  color:var(--btn-fg); background:var(--btn-bg); border:var(--border) solid var(--btn-bd); border-radius:var(--radius-pill); cursor:pointer;
+  transition:transform var(--dur-fast) var(--ease-out), background-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out)}
+.btn:hover{--btn-bg:var(--color-action-hover); --btn-bd:var(--color-action-hover)}
+.btn:active{transform:translateY(1px) scale(0.98)}
+.btn--outline{--btn-bg:transparent; --btn-fg:var(--color-outline); --btn-bd:var(--color-outline)}
+.btn--outline:hover{--btn-bg:var(--color-outline); --btn-fg:var(--bg, var(--color-bg)); --btn-bd:var(--color-outline)}
+.section--forest .btn{--btn-bg:var(--lime-300); --btn-fg:var(--forest-800); --btn-bd:var(--lime-300)}
+.section--forest .btn--outline{--btn-bg:transparent; --btn-fg:var(--lime-300); --btn-bd:var(--lime-300)}
+.section--forest .btn--outline:hover{--btn-bg:var(--lime-300); --btn-fg:var(--forest-800)}
+.btn--sm{min-block-size:40px; padding:var(--space-2) var(--space-4); font-size:var(--text-xs)}
+.btn--station{--btn-bg:var(--st-fill); --btn-fg:var(--st-on); --btn-bd:var(--st-fill)}
+.btn--station:hover{--btn-bg:color-mix(in srgb, var(--st-fill) 85%, black); --btn-bd:transparent}
+[data-theme="dark"] .btn--station:hover{--btn-bg:color-mix(in srgb, var(--st-fill) 85%, white)}
+.btn-row{display:flex; flex-wrap:wrap; gap:var(--space-3); align-items:center}
+.st-repair{--st-fill:var(--station-repair-fill); --st-on:var(--station-repair-on); --st-ink:var(--station-repair-ink)}
+.st-slow  {--st-fill:var(--station-slow-fill);   --st-on:var(--station-slow-on);   --st-ink:var(--station-slow-ink)}
+.st-seed  {--st-fill:var(--station-seed-fill);   --st-on:var(--station-seed-on);   --st-ink:var(--station-seed-ink)}
+.tag{display:inline-flex; align-items:center; padding:var(--space-1) var(--space-3); border-radius:var(--radius-pill); font:var(--weight-semibold) var(--text-xs)/1.3 var(--font-display); box-shadow:inset 0 0 0 var(--border-thin) currentColor; color:var(--st-ink, inherit)}
+.tags{display:flex; flex-wrap:wrap; gap:var(--space-2); list-style:none; padding:0; margin:0}
+
+/* ===== Gap marker ===== */
+.gap{display:inline-block; font-family:ui-monospace,"SF Mono",Menlo,monospace; font-size:0.82em; line-height:1.4; padding:0.15em 0.55em; color:var(--color-gap-text); background:var(--color-gap-bg); border:var(--border-thin) dashed var(--color-gap-border); border-radius:6px; font-style:normal}
+
+/* ===== Hero ===== */
+.hero{padding-block:0 var(--space-9); overflow:hidden}
+.hero-grid{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.05fr); gap:var(--space-7); align-items:center; padding-top:var(--space-7)}
+@media (max-width:900px){ .hero-grid{grid-template-columns:1fr; gap:var(--space-7)} }
+.byline{margin-top:var(--space-6); font-family:var(--font-display); line-height:1.4}
+.byline strong{font-weight:var(--weight-extrabold); font-size:var(--text-lg)}
+.byline small{display:block; font-size:var(--text-xs); color:var(--mut)}
+.hero .btn-row{margin-top:var(--space-6)}
+.hero-art{position:relative}
+.hero-art .sticker{position:absolute; --size:clamp(84px,11vw,140px); left:-4%; bottom:4%; z-index:2}
+.hero-art .marker-label{position:absolute; right:4%; top:2%; z-index:2}
+
+/* ===== Blob figure ===== */
+.blob-figure{position:relative; margin:0; filter:drop-shadow(var(--shadow-blob))}
+.blob{position:relative; aspect-ratio:6/5; overflow:hidden; background:var(--color-gap-bg);
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 100' preserveAspectRatio='none'%3E%3Cpath d='M7,42 C5,20 26,6 53,9 C72,11 79,3 98,8 C116,13 119,36 113,54 C107,74 96,96 67,95 C41,94 31,84 17,78 C5,72 8,56 7,42Z'/%3E%3C/svg%3E") center/100% 100% no-repeat;
+          mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 100' preserveAspectRatio='none'%3E%3Cpath d='M7,42 C5,20 26,6 53,9 C72,11 79,3 98,8 C116,13 119,36 113,54 C107,74 96,96 67,95 C41,94 31,84 17,78 C5,72 8,56 7,42Z'/%3E%3C/svg%3E") center/100% 100% no-repeat}
+.blob--b{-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 100' preserveAspectRatio='none'%3E%3Cpath d='M10,30 C18,10 44,4 66,10 C90,16 116,20 114,48 C112,74 92,98 60,94 C32,90 4,80 4,56 C4,44 6,38 10,30Z'/%3E%3C/svg%3E"); mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 100' preserveAspectRatio='none'%3E%3Cpath d='M10,30 C18,10 44,4 66,10 C90,16 116,20 114,48 C112,74 92,98 60,94 C32,90 4,80 4,56 C4,44 6,38 10,30Z'/%3E%3C/svg%3E")}
+.blob img{position:absolute; inset:0; inline-size:100%; block-size:100%; object-fit:cover}
+.blob .gap{position:absolute; inset:30% 16% auto; text-align:center}
+.blob-caption{position:absolute; inset:0; inline-size:100%; block-size:100%; pointer-events:none; overflow:visible}
+.blob-caption text{font-family:var(--font-display); font-size:3.3px; fill:currentColor}
+.blob-figure figcaption.plain{display:none; font-size:var(--text-xs); margin-top:var(--space-3); color:var(--mut)}
+@media (max-width:520px){ .blob-caption{display:none} .blob-figure figcaption.plain{display:block} }
+.figure-caption{font-size:var(--text-xs); color:var(--mut); margin-top:var(--space-4)}
+
+/* ===== Stickers ===== */
+.sticker{display:inline-grid; place-items:center; inline-size:var(--size,120px); aspect-ratio:1; color:var(--color-accent); transition:transform var(--dur-slow) var(--ease-out)}
+.sticker:hover{transform:rotate(22.5deg)}
+.sticker svg{inline-size:100%; block-size:100%}
+.marker-label{display:inline-block; font-family:var(--font-marker); font-size:1.35rem; line-height:1.1; padding:var(--space-2) var(--space-4); border-radius:var(--radius-pill); background:var(--color-accent); color:var(--color-on-accent); transform:rotate(-4deg)}
+
+/* ===== Cards & quotes ===== */
+.question-card{background:var(--color-accent); color:var(--color-on-accent); border-radius:var(--radius-lg); padding:var(--space-4) var(--space-5) var(--space-6); max-width:24rem}
+.question-card .q{display:block; text-align:center; background:var(--lime-300); color:var(--forest-800); border-radius:var(--radius-pill); padding:var(--space-2) var(--space-4); font:var(--weight-extrabold) var(--text-xl)/1.2 var(--font-display); margin-bottom:var(--space-4)}
+.question-card p{font-family:var(--font-display); line-height:1.35; margin:0 0 var(--space-3)}
+.question-card strong{font-weight:var(--weight-extrabold)}
+.quote{margin:0}
+.quote p{font:var(--weight-light) var(--text-xl)/1.4 var(--font-display); margin:0}
+.quote strong{font-weight:var(--weight-extrabold)}
+.quote footer{margin-top:var(--space-3); font-size:var(--text-sm); color:var(--mut)}
+.card{background:var(--color-surface); color:var(--color-text); border-radius:var(--radius-md); padding:var(--space-6); box-shadow:var(--shadow-raised)}
+.card :is(h3,h4){color:var(--color-heading)}
+
+/* ===== Bullet list (leaf) ===== */
+.points{list-style:none; padding:0; margin:0}
+.points li{position:relative; padding-left:var(--space-6); margin-bottom:var(--space-4)}
+.points li::before{content:""; position:absolute; left:0; top:0.45em; inline-size:0.8em; block-size:0.8em; background:var(--leaf-500); border-radius:0 70% 0 70%}
+
+/* ===== Commons ===== */
+.ideas{columns:3 15rem; column-gap:var(--space-6); list-style:none; padding:0; margin:var(--space-7) 0 0; max-width:none}
+.ideas li{break-inside:avoid; font-family:var(--font-display); font-weight:var(--weight-extrabold); font-size:var(--text-base); line-height:1.25; margin-bottom:var(--space-5)}
+.rings{max-inline-size:420px; inline-size:100%; margin-inline:auto; display:block}
+.rings text{font-family:var(--font-display); font-size:17px; letter-spacing:0.02em}
+.photo-slot{border-radius:var(--radius-lg); border:var(--border) dashed var(--moss-200); padding:var(--space-7) var(--space-5); text-align:center}
+
+/* ===== Stations ===== */
+.station{display:grid; grid-template-columns:minmax(260px, 0.8fr) minmax(0, 1.6fr); gap:var(--space-7); padding-block:var(--space-8); border-top:var(--border-thin) solid var(--color-border)}
+.station:first-of-type{border-top:0}
+@media (max-width:900px){ .station{grid-template-columns:1fr; gap:var(--space-5)} }
+.station-head{align-self:start; position:sticky; top:var(--space-5); background:var(--st-fill); color:var(--st-on); border-radius:var(--radius-lg); padding:var(--space-6)}
+@media (max-width:900px){ .station-head{position:static} }
+.station-head .icon{inline-size:56px; block-size:56px; border-radius:var(--radius-pill); display:grid; place-items:center; background:var(--st-on); color:var(--st-fill); margin-bottom:var(--space-5)}
+.station-head h3{font-size:clamp(1.75rem,1.2rem + 1.8vw,2.5rem); font-weight:var(--weight-extrabold); line-height:1.05; margin-bottom:var(--space-3)}
+.station-head .sub{font-family:var(--font-display); font-weight:var(--weight-semibold); line-height:1.3; margin:0 0 var(--space-5)}
+.station-head .refuse{font-size:var(--text-sm); margin:0 0 var(--space-5)}
+.station-head .refuse b{display:block; font-family:var(--font-display); font-size:var(--text-xs); letter-spacing:var(--tracking-caps); text-transform:uppercase}
+.station-head .btn{--btn-bg:var(--st-on); --btn-fg:var(--st-fill); --btn-bd:var(--st-on)}
+.station-head .btn:hover{--btn-bg:transparent; --btn-fg:var(--st-on)}
+.station-body h4{color:var(--st-ink)}
+.station-body > p:first-child{margin-top:0}
+.care-note{background:var(--color-surface); border-radius:var(--radius-md); padding:var(--space-5); box-shadow:var(--shadow-raised); font-size:var(--text-sm)}
+.compare{display:grid; grid-template-columns:minmax(0,0.8fr) minmax(0,1.2fr); gap:var(--space-5); margin-top:var(--space-4)}
+@media (max-width:700px){ .compare{grid-template-columns:1fr} }
+.compare .raw{background:var(--forest-900); color:var(--lime-300); border-radius:var(--radius-md); padding:var(--space-5); font-family:ui-monospace,"SF Mono",Menlo,monospace; font-size:var(--text-sm); line-height:1.6}
+[data-theme="dark"] .compare .raw{background:var(--section-forest-bg); box-shadow:inset 0 0 0 var(--border-thin) var(--color-border)}
+.compare .crafted{background:var(--color-surface); border-radius:var(--radius-md); padding:var(--space-5); box-shadow:var(--shadow-raised)}
+.compare .crafted p{font:var(--weight-light) var(--text-lg)/1.45 var(--font-display); margin:0}
+.compare .label{display:block; font:var(--weight-semibold) var(--text-xs)/1.3 var(--font-display); letter-spacing:var(--tracking-caps); text-transform:uppercase; margin-bottom:var(--space-3); opacity:0.85}
+.equiv{list-style:none; padding:0; margin:var(--space-4) 0; display:grid; gap:var(--space-2); max-width:34rem}
+.equiv li{display:grid; grid-template-columns:1fr auto 1.2fr; gap:var(--space-3); align-items:baseline; font-family:var(--font-display); padding:var(--space-3) var(--space-4); background:var(--color-surface); border-radius:var(--radius-md)}
+.equiv .eq{font-weight:var(--weight-extrabold); color:var(--st-ink); font-size:var(--text-xl); line-height:1}
+.equiv b{font-weight:var(--weight-extrabold)}
+.tasks{display:grid; grid-template-columns:1fr 1fr; gap:var(--space-4); margin-top:var(--space-4)}
+@media (max-width:700px){ .tasks{grid-template-columns:1fr} }
+.tasks .card{padding:var(--space-5)}
+.tasks .card h4{margin-top:0}
+.grade{display:flex; flex-wrap:wrap; gap:var(--space-2); list-style:none; padding:0; margin:var(--space-3) 0 0}
+.grade li{display:flex; align-items:center; gap:var(--space-2); padding:var(--space-2) var(--space-3) var(--space-2) var(--space-2); border-radius:var(--radius-pill); background:var(--color-surface); font-size:var(--text-sm)}
+.grade b{display:grid; place-items:center; inline-size:28px; block-size:28px; border-radius:50%; background:var(--st-fill); color:var(--st-on); font-family:var(--font-display)}
+details.plan{margin-top:var(--space-6); border-top:var(--border-thin) dashed var(--color-border); padding-top:var(--space-4)}
+details.plan summary{cursor:pointer; font-family:var(--font-display); font-weight:var(--weight-semibold); color:var(--st-ink)}
+details.plan[open] summary{margin-bottom:var(--space-4)}
+
+/* ===== Bibliography ===== */
+.bib{padding-left:1.2em; max-width:72ch}
+.bib li{margin-bottom:var(--space-3); overflow-wrap:anywhere}
+
+/* ===== Materials dialog ===== */
+dialog{border:0; padding:0; border-radius:var(--radius-lg); inline-size:min(1040px,94vw); max-block-size:92vh; background:var(--color-bg); color:var(--color-text); box-shadow:var(--shadow-blob)}
+dialog::backdrop{background:rgb(11 38 10 / 0.6)}
+.dlg-head{display:flex; flex-wrap:wrap; align-items:center; gap:var(--space-3); padding:var(--space-4) var(--space-5); border-bottom:var(--border-thin) solid var(--color-border); position:sticky; top:0; background:var(--color-bg); z-index:2}
+.dlg-head h2{font-size:var(--text-xl); margin-right:auto}
+.tabs{display:flex; gap:var(--space-1); padding:var(--space-1); border:var(--border) solid var(--color-outline); border-radius:var(--radius-pill)}
+.tabs button{font:var(--weight-semibold) var(--text-sm)/1 var(--font-display); text-transform:uppercase; letter-spacing:0.04em; border:0; cursor:pointer; padding:var(--space-2) var(--space-4); border-radius:var(--radius-pill); background:none; color:inherit; min-block-size:40px}
+.tabs button[aria-selected="true"]{background:var(--color-action); color:var(--color-on-action); font-weight:var(--weight-extrabold)}
+.panel{padding:var(--space-6); overflow:auto; max-block-size:calc(92vh - 84px)}
+.panel[hidden]{display:none}
+.frame{position:relative; inline-size:100%; aspect-ratio:16/9; border-radius:var(--radius-md); overflow:hidden; background:var(--forest-900)}
+.frame iframe{position:absolute; inset:0; inline-size:100%; block-size:100%; border:0}
+.script h3{margin-top:var(--space-7); color:var(--color-heading)}
+.script h3:first-child{margin-top:0}
+.ws-list{list-style:none; padding:0; display:grid; gap:var(--space-3); max-width:none}
+.ws-list li{display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:var(--space-3); background:var(--color-surface); border-radius:var(--radius-md); padding:var(--space-4) var(--space-5); box-shadow:var(--shadow-raised)}
+.ws-list .name{display:flex; align-items:center; gap:var(--space-3); font-family:var(--font-display); font-weight:var(--weight-semibold)}
+.ws-list .dot{inline-size:14px; block-size:14px; border-radius:50%; background:var(--st-fill)}
+
+footer.site{padding-block:var(--space-8)}
+footer.site .row{display:flex; flex-wrap:wrap; gap:var(--space-5); justify-content:space-between; align-items:end}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- ================= HEADER + HERO (lime) ================= -->
+<div class="section--lime">
+  <div class="wrap">
+    <header class="site-header">
+      <a class="lockup" href="#top">Supported by <strong>The Plant</strong></a>
+      <ul class="pill-nav" aria-label="Sections" id="pillNav">
+        <li><a href="#top" aria-current="true">Home</a></li>
+        <li><a href="#solarpunk">Solarpunk</a></li>
+        <li><a href="#repair">Repair profiles</a></li>
+        <li><a href="#slow-data">Slow data</a></li>
+        <li><a href="#seed-library">Seed library</a></li>
+      </ul>
+      <div class="header-actions">
+        <button class="btn btn--sm" type="button" data-open="slides" aria-haspopup="dialog"><span class="long">Slides, talk &amp; worksheets</span><span class="short">Materials</span></button>
+        <button class="icon-btn" type="button" id="themeToggle" aria-label="Switch to dark mode">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>
+        </button>
+        <button class="icon-btn menu-btn" type="button" aria-controls="mobileNav" aria-expanded="false" aria-label="Open menu">
+          <svg width="30" height="23" viewBox="0 0 34 26" aria-hidden="true"><g fill="currentColor"><rect width="34" height="4.5" rx="2.25"/><rect y="10.75" width="34" height="4.5" rx="2.25"/><rect y="21.5" width="34" height="4.5" rx="2.25"/></g></svg>
+        </button>
+      </div>
+    </header>
+    <nav class="mobile-nav" id="mobileNav" aria-label="Sections">
+      <ul>
+        <li><a href="#top">Home</a></li><li><a href="#solarpunk">Solarpunk</a></li><li><a href="#commons">Commons mapping</a></li>
+        <li><a href="#repair">Repair profiles</a></li><li><a href="#slow-data">Slow data</a></li><li><a href="#seed-library">Seed library</a></li><li><a href="#bibliography">Bibliography</a></li>
+      </ul>
+    </nav>
+  </div>
+
+  <section class="hero" id="top" aria-labelledby="title">
+    <div class="wrap hero-grid">
+      <div>
+        <h1 id="title">
+          <span class="lead-in">Building a</span>
+          <span class="display">Solarpunk Commons:</span>
+          <span class="lead-in">Experimenting with a hands-on refusal lab</span>
+        </h1>
+        <p class="byline"><strong>Jay Simons</strong><small>(they/them)</small>‘No &amp;’ : A Forum on Technological Refusal<br>6 February 2026</p>
+        <div class="btn-row">
+          <button class="btn" type="button" data-open="slides">View the slides</button>
+          <button class="btn btn--outline" type="button" data-open="talk">Read the talk</button>
+          <button class="btn btn--outline" type="button" data-open="worksheets">Worksheets</button>
+        </div>
+      </div>
+      <div class="hero-art">
+        <figure class="blob-figure">
+          <div class="blob">
+            <span class="gap">[commons city illustration · slide 14 · images/commons-city.jpg]</span>
+            <img src="images/commons-city.jpg" alt="[alt text: watercolour illustration of a solarpunk city with solar roofs, gardens and a river]" onerror="this.remove()">
+          </div>
+          <svg class="blob-caption" viewBox="0 0 120 100" aria-hidden="true">
+            <path id="capHero" d="M36,99.6 C60,101.2 92,92 110.5,64" fill="none"/>
+            <text><textPath href="#capHero" startOffset="4%">[artist credit · title, year]</textPath></text>
+          </svg>
+          <figcaption class="plain">[artist credit · title, year]</figcaption>
+        </figure>
+        <span class="sticker" aria-hidden="true"><svg viewBox="0 0 100 100"><g stroke="currentColor" stroke-width="15"><path d="M50 4v92M4 50h92M17.5 17.5l65 65M82.5 17.5l-65 65"/></g></svg></span>
+        <span class="marker-label" aria-hidden="true">a commons?</span>
+      </div>
+    </div>
+  </section>
+</div>
+
+<main id="main">
+
+<!-- ================= ABOUT + PLAN (pale) ================= -->
+<section class="section section--pale" id="about" aria-labelledby="about-title">
+  <div class="wrap split">
+    <div>
+      <h2 id="about-title"><span class="lead-in">Our plan for today’s</span><span class="display display--md">workshop</span></h2>
+      <p class="caps" style="margin-top:var(--space-5)">Building systems for a more equitable future</p>
+      <p>This participatory workshop transforms technological refusal into an embodied practice. Participants will actively engage in material practices that say "no" to dominant paradigms while simultaneously saying 'yes' to a better future by building solar punk alternatives that aim to be socially just, sustainable, and optimistic.</p>
+      <p>Following a short solar punk commons mapping introduction, each activity pairs a specific refusal with an alternative to open space for moving beyond 'no' with the aim of building something to which we all want to say 'yes'. Through three hands-on experiments, participants will practice technological repair, discuss data (seed) sovereignty, and explore care-based practices towards data visualization.</p>
+      <p>Choosing to repair instead of replace, understanding data (&amp; seed) sovereignty, and intentionally slowing down our relationship to data are some of the refusal skills that we can rehearse. Together, we’ll go through these activities for approx. 20 minutes each, beginning with a quick commons mapping activity as an icebreaker.</p>
+      <div class="btn-row" style="margin-top:var(--space-6)">
+        <a class="btn btn--sm btn--station st-repair" href="#repair">Repair dating profiles</a>
+        <a class="btn btn--sm btn--station st-slow" href="#slow-data">Slow data crafting</a>
+        <a class="btn btn--sm btn--station st-seed" href="#seed-library">Seed &amp; data sovereignty</a>
+      </div>
+    </div>
+    <figure class="blob-figure" style="color:var(--fg)">
+      <div class="blob blob--b">
+        <span class="gap">[IBUKU bamboo architecture photo · slide 7 · images/ibuku.jpg]</span>
+        <img src="images/ibuku.jpg" alt="Multi-storey bamboo building surrounded by jungle" onerror="this.remove()">
+      </div>
+      <figcaption class="figure-caption">The bamboo architecture of <a href="https://ibuku.com" target="_blank" rel="noopener"><b>IBUKU</b></a> in Bali, Indonesia</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ================= WHY A REFUSAL LAB (lime) ================= -->
+<section class="section section--lime" id="why" aria-labelledby="why-title">
+  <div class="wrap">
+    <h2 id="why-title"><span class="lead-in">Why experiment with a</span><span class="display display--md">hands-on refusal lab?</span></h2>
+    <p style="margin-top:var(--space-5)"><span class="marker-label">gaining capacity, one refusal at a time</span></p>
+    <div class="split split--top" style="margin-top:var(--space-6)">
+      <div>
+        <p class="lead">Refusal is like any skill - something that needs to be practiced. Learning to practically exist outside of dominant paradigms like capitalism, overconsumption, and resource commodification <strong>requires us to gain capacity</strong> in in our ability to be creative, forward-thinking, and hopeful, and to be able to sit with feelings of discomfort and uncertainty.</p>
+        <p>Refusal can be revolutionary, and quiet refusal is often a matter of safety; we also need to recognize our privilege and use our almost overabundance of safety to speak out. Many of us have more agency and power to initiate change than we realize, often because we don’t practice our refusal skills to see the real boundaries of where our refusal could go.</p>
+      </div>
+      <blockquote class="quote card" style="align-self:center">
+        <p>Refusal is not enough. We need to develop alternatives to which we want to say <strong>yes</strong>: alternatives that are <strong>hopeful, viable, and livable.</strong></p>
+      </blockquote>
+    </div>
+  </div>
+</section>
+
+<!-- ================= IMAGINE THE FUTURE (pale) ================= -->
+<section class="section section--pale" id="imagine" aria-labelledby="imagine-title">
+  <div class="wrap split">
+    <figure class="blob-figure" style="color:var(--fg)">
+      <div class="blob">
+        <span class="gap">[Liuzhou Forest City rendering · slide 6 · images/forest-city.jpg]</span>
+        <img src="images/forest-city.jpg" alt="Rendering of a city whose towers are covered in trees and plants" onerror="this.remove()">
+      </div>
+      <figcaption class="figure-caption">Stefano Boeri’s <a href="https://parametric-architecture.com/biodiversity-in-the-city-liuzhou-forest-city-by-stefano-boeri-architetti/" target="_blank" rel="noopener"><b>Forest City in Liuzhou, China</b></a> (2017)</figcaption>
+    </figure>
+    <div>
+      <h2 id="imagine-title"><span class="lead-in">Why do we need to</span><span class="display display--md">imagine the future?</span></h2>
+      <ul class="points" style="margin-top:var(--space-6)">
+        <li>"most imagined futures reproduce existing power" (Benjamin, 2019; Wynter, 2003); <strong>whiteness, hierarchy, and extraction is assumed as the default neutral</strong> instead of an active creation through deliberate action</li>
+        <li><strong>imagination is socially learned</strong> - what we consider to be 'realistic' is "shaped by repeated exposure to dominant narratives, institutions, and cultural repetoires" (Sanders, 2025; Appadurai, 1996; Polletta, 2006; Ghosh, 2016)</li>
+        <li><strong>enacting change requires practice,</strong> not just critique. Change is more likely to be adopted when it can be practiced in a low-stakes, collective environment (Boal, 1979)</li>
+        <li>"Escaping dominant futurism <strong>requires new practices, not better intentions</strong>... repeated action within alternative structures [disrupt power]" (Ahmed, 2012; Tuck &amp; Yang, 2012)</li>
+      </ul>
+      <p class="small muted">Sources predominantly taken from Sanders, 2025 :)</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= WHAT IS SOLARPUNK (lime) ================= -->
+<section class="section section--lime" id="solarpunk" aria-labelledby="sp-title">
+  <div class="wrap" style="display:flex; gap:var(--space-7); align-items:flex-start">
+    <h2 class="vertical-label" id="sp-title"><span class="lead-in">What is</span><span class="display">SOLARPUNK?</span></h2>
+    <div style="flex:1; min-width:0">
+      <div class="split split--top">
+        <div>
+          <p class="lead">The "counter-cultural movement of ‘solarpunk’ is concerned with imagining both the <strong>technological and societal complexity of energy transition, and the conditions civilisations might face in adapting to living in damaged natural environments.</strong> Solarpunk operates across multiple disciplines and art forms, including architecture, art, and literature, and typically sees itself as <strong>utopian, decentralised, community-driven, and socially progressive</strong>." (G. Lynall, 2022)</p>
+          <p>"<strong>Solarpunk isn’t new:</strong> Many of its practices are drawn from centuries-old <strong>Indigenous agricultural and living systems,</strong> like permaculture or rain collecting ... [or] more recent innovations like regenerative agriculture and keyline design, a landscaping technique to most efficiently use an area’s water supply." (Steinkopf-Frank, 2022)</p>
+        </div>
+        <div class="stack">
+          <blockquote class="quote">
+            <p>"a sustainable future rooted in <strong>communal self-reliance, justice, and care</strong>."</p>
+            <footer>(L . Ahmad, 2025)</footer>
+          </blockquote>
+          <blockquote class="quote card">
+            <p>"Solarpunk is more concerned with <strong>delivering the practical things</strong> that you can do on route to a better world, rather than the gestural things. You can’t LARP Solarpunk because LARPing Solarpunk is going out and planting a garden"</p>
+            <footer>— Jay Springett</footer>
+          </blockquote>
+          <p class="small muted">Early literary influences of solarpunk include Ursula K. Leguin's <i>The Dispossessed</i>, Octavia Butler's <i>The Parable of the Sower</i>, and current examples include Becky Chambers' <i>Monk and Robot</i> series</p>
+          <p class="small"><span class="gap">[optional: solarpunk artwork from slide 9 (Jessica Woulfe, Imperial Boy) and the comic by Lemon, @TheLemonaut (slides 11–13), with permission]</span></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= COMMONS MAPPING (forest) ================= -->
+<section class="section section--forest band-top" id="commons" aria-labelledby="commons-title">
+  <div class="wrap">
+    <div class="split split--top">
+      <div>
+        <h2 id="commons-title"><span class="lead-in">Building a</span><span class="display display--md">solarpunk commons</span></h2>
+        <div class="btn-row" style="margin-top:var(--space-7); align-items:stretch">
+          <div class="question-card">
+            <span class="q">a commons?</span>
+            <p><strong>Shared knowledge and co-creation</strong> of governance and environmental systems are one of the core values of solarpunk.</p>
+            <p style="margin:0"><strong>Let’s plan a city together!</strong></p>
+          </div>
+        </div>
+      </div>
+      <div class="stack">
+        <div class="question-card" style="max-width:none">
+          <p><strong>Co-creation</strong> of political, social, environmental, and care-based systems build shared responsibility among members.</p>
+          <p style="margin:0">What do you <strong>value</strong> in a city of the future?</p>
+        </div>
+        <div class="question-card" style="max-width:none">
+          <p style="margin:0">Solarpunk is meant to be <strong>practical.</strong> What changes can we enact <strong>now</strong>? In the near future? Far future?</p>
+        </div>
+      </div>
+    </div>
+
+    <ul class="ideas" aria-label="Ideas for a solarpunk city">
+      <li>distributed renewable energy and open-source solar technology</li>
+      <li>technological improvements to dangerous jobs, like farming, mining, or factory work</li>
+      <li>tools that radically shrink ecological footprints, such as solar panels, algae bioplastics, and closed-loop grey-water systems</li>
+      <li>biophilic materials like hempcrete, mycelium insulation, bamboo composites</li>
+      <li>low-noise environment by means of increased public transport and lower reliance of individual automotives</li>
+      <li>surplus government revenues are reinvested in public goods like accessible transit, sanctuary land, greenbelts, etc.,</li>
+      <li>hands-on fabrication labs demystify technology</li>
+      <li>free &amp; sustainable open-hardware licenses that prevent knowledge hoarding</li>
+      <li>photosynthetic textiles where labour cooperatives own production (no sweatshops)</li>
+      <li>multigenerational and multi-use housing associations</li>
+      <li>a shift to kinetic batteries or movement-powered electronics</li>
+      <li>salt water purification plants</li>
+      <li>regenerative farming cooperatives</li>
+      <li>modular, rapidly deployable solar-powered dwellings that can be assembled by people displaced by climate crisis or coping with houselessness, offering dignity to displaced persons</li>
+      <li>rain-harvesting roofs, grey-water biofilters, and constructed wetlands treat water as a finite gift rather than a disposable medium</li>
+      <li>collective and collaboratively-owned housing, instead of renting from private landlords</li>
+    </ul>
+    <p class="small muted">Ideas compiled with help from friends &amp; various reddit threads for solarpunk literature.</p>
+
+    <div class="split" style="margin-top:var(--space-8)">
+      <svg class="rings" viewBox="0 0 400 400" role="img" aria-label="Concentric rings for mapping change: now, in the near future, in the far future, in our wildest dreams">
+        <defs>
+          <path id="r1" d="M 28,200 A 172,172 0 0 1 372,200"/>
+          <path id="r2" d="M 73,200 A 127,127 0 0 1 327,200"/>
+          <path id="r3" d="M 117,200 A 83,83 0 0 1 283,200"/>
+        </defs>
+        <circle cx="200" cy="200" r="194" fill="var(--lime-300)"/>
+        <circle cx="200" cy="200" r="150" fill="var(--plum-600)"/>
+        <circle cx="200" cy="200" r="106" fill="var(--sun-400)"/>
+        <circle cx="200" cy="200" r="62"  fill="var(--forest-700)"/>
+        <text fill="var(--plum-700)"><textPath href="#r1" startOffset="50%" text-anchor="middle">in our wildest dreams</textPath></text>
+        <text fill="var(--lime-100)"><textPath href="#r2" startOffset="50%" text-anchor="middle">in the far future</textPath></text>
+        <text fill="var(--forest-800)"><textPath href="#r3" startOffset="50%" text-anchor="middle">in the near future</textPath></text>
+        <text x="200" y="206" text-anchor="middle" fill="var(--lime-300)">now</text>
+      </svg>
+      <div class="photo-slot">
+        <p class="marker-label" style="margin:0 auto var(--space-4)">Snapshots of our co-created city will go here!</p>
+        <p class="small" style="margin-inline:auto"><span class="gap">[photos of the commons map from 6 February · images/commons-map-1.jpg …]</span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= STATIONS (pale) ================= -->
+<section class="section section--pale" id="stations" aria-labelledby="stations-title">
+  <div class="wrap">
+    <h2 id="stations-title"><span class="lead-in">Three</span><span class="display display--md">refusal stations</span></h2>
+    <p class="connect muted" style="margin-top:var(--space-4)">Each station pairs a refusal with an alternative. The worksheets are under Slides, talk &amp; worksheets.</p>
+
+    <!-- REPAIR -->
+    <article class="station st-repair" id="repair" aria-labelledby="repair-title">
+      <div class="station-head">
+        <span class="icon" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg></span>
+        <h3 id="repair-title">Repair Dating Profiles</h3>
+        <p class="sub">Right to Repair: Building a ‘Care-Full’ Circular Economy</p>
+        <p class="refuse"><b>Refusing</b>the culture of disposability and planned obsolescence</p>
+        <button class="btn btn--sm" type="button" data-open="worksheets">Worksheet</button>
+      </div>
+      <div class="station-body">
+        <p class="lead">You've entered a repair café filled with broken objects - each one waiting for someone to care enough to fix it rather than throw it away. Your job is to give one of these objects a voice by creating a "repair profile" for it, like a dating profile but for finding the right repair advice and helpers.</p>
+        <p>This profile will help you ask for repair help in online forums, community repair networks, or from skilled friends. The better your profile, the more likely someone can help you bring this object back to life!</p>
+        <p>In a world where replacing an item is cheaper and more normal than professional repair, there's little incentive to spend your time repairing an object. We also often lack the skills, hardware, or confidence to tackle basic projects. Imagine a world where you could say 'no' to discarding a mostly functioning object by saying 'yes' to posting a repair profile online in a repair forum to ask for personalized advice and guidance from your neighbours, fellow townsfolk, or local makerspace/repair cafe. How would having that community knowledge, shared skills, and access to communal tools change our lives?</p>
+        <h4>Barriers to Repair</h4>
+        <ul class="tags">
+          <li class="tag">Proprietary screws/tools</li><li class="tag">Proprietary software</li><li class="tag">Glued together/can't open</li>
+          <li class="tag">No repair manual available</li><li class="tag">Parts look custom/hard to replace</li><li class="tag">"Do not open" or warranty void warnings</li>
+          <li class="tag">Need specialized or expensive tools</li><li class="tag">Don't know where to start</li><li class="tag">Need more knowledge in a certain area</li>
+        </ul>
+        <h4>Give your object an ease of repair grade.</h4>
+        <ul class="grade">
+          <li><b>A</b>10 - 30 minutes</li><li><b>B</b>30 - 60 minutes</li><li><b>C</b>60 - 120 minutes</li><li><b>D</b>120+ minutes</li>
+        </ul>
+        <p class="small muted" style="margin-top:var(--space-5)">Subtitle idea from Bono, F.; Wuyts, W.; Willems, E., 2024</p>
+      </div>
+    </article>
+
+    <!-- SLOW DATA -->
+    <article class="station st-slow" id="slow-data" aria-labelledby="slow-title">
+      <div class="station-head">
+        <span class="icon" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="6" cy="17" r="2"/><circle cx="12" cy="11" r="2"/><circle cx="18" cy="6" r="2"/><path d="M7.5 15.5l3-3M13.5 9.5l3-2M3 21h18"/></svg></span>
+        <h3 id="slow-title">Slow Data Crafting</h3>
+        <p class="sub">Physicalizing Data as a way to Humanize our Datasets</p>
+        <p class="refuse"><b>Refusing</b>algorithmic abstraction and extractive data practices</p>
+        <button class="btn btn--sm" type="button" data-open="worksheets">Worksheet</button>
+      </div>
+      <div class="station-body">
+        <p class="lead">You’re part of a team of data care researchers from the year 2039, tasked with finding a way to rehumanize quantitative datasets from 2014. Part of your job is refusing <em>data violence</em> - the potential for uncritical ‘big data’ analyses to reduce people and their humanity to numbers and statistics (Hoffman, 2028; Keyes &amp; Cross, 2025).</p>
+        <p>Using a small dataset of real people (found below), you’ll rehumanize the data through slow, careful crafting. Using paper, color, texture, shape, and decoration, you’ll work in small teams to create a physical representation of the dataset where each person gets individual attention and care to prioritize their dignity as a human being.</p>
+        <p>For this activity, we're engaging with something called "Thinkering" - thinking through tinkering.</p>
+        <div class="care-note">
+          <p style="margin:0">N.B.: This data comes from the <strong>Missing Migrants Project</strong> and centers around migrants who have perished or gone missing during their migration journey. If this data <strong>affects you or is uncomfortable</strong> to work with, please tell Jay. They have alternative datasets available. Please take care of yourself and respect your emotions 🙂</p>
+        </div>
+        <h4>Background Information</h4>
+        <p>This data comes from the Missing Migrants Project, run by the International Organization for Migration, which records “incidents in which migrants, including refugees and asylum-seekers, have died at state borders or in the process of migrating to an international destination” (IOM, 2026).</p>
+        <p>As stated by the IOM, the data “bear[s] witness to one of the great political failures of modern times. IOM calls for immediate safe, humane and legal routes for migration. Better data can help inform policies to end migrant deaths and address the needs of families left behind.”</p>
+        <p>While the abstraction of data is done with the best of intentions (post-mortem privacy, data intended for political justice uses, protection from government retribution), it still leaves the opportunity for more emotional engagement with the dataset and the human lives it holds.</p>
+        <h4>Example</h4>
+        <div class="compare">
+          <div class="raw"><span class="label">Original data:</span>"deceased=12, location=Medit. Sea, cause=drowning, men=0, women=9, children=3; origin=Afghanistan.”</div>
+          <div class="crafted"><span class="label">A slow data crafting version:</span><p>"Twelve people, names formerly known, traveling together across the Mediterranean to Greece. They might have been family, friends, or strangers who became companions. They were attempting to cross to safety and carried hopes we will never know. We used the background of an Afghani wedding shawl to represent their country of origin. Butterlies represent their status as refugees, shape is for reported gender [W=purple, M=blue, O/U=green], size for age [large=adult, small=child), and quantity for the total number of people killed or missing."</p></div>
+        </div>
+        <h4>The Dataset <span style="font-weight:var(--weight-regular)">[Selection; 152/524 lines of data, IOM, 2014]</span></h4>
+        <p>The dataset includes columns for month reported, number of deceased, total deceased and missing, number of survivors, number of women, number of men, number of children, cause of death, country of origin, location of death, and migration route. This is a selection of all available columns, which also originally included coordinates, date, continent, information provider, and quality of data accuracy.</p>
+        <p>Data for US-Mexico border crossings was excluded due to quantity (approx. 372 lines, almost entirely of individual deaths).</p>
+        <p class="small muted">Examples on the worksheet: (a) Boston Weather by Gaurau P; (b) Ten Hours in Boston by Yue D; (c) Screen Time by Weather by Artemisia L; (d) Highs and Lows by Serena B. (Vladis, Hopkins, &amp; Satyanarayan, 2020). Luxembourg Population Data, Brill St., 1922. (Horaniet Ibañez, Richter &amp; van Donkersgoed, 2023).</p>
+      </div>
+    </article>
+
+    <!-- SEED -->
+    <article class="station st-seed" id="seed-library" aria-labelledby="seed-title">
+      <div class="station-head">
+        <span class="icon" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 21v-8"/><path d="M12 13c0-4 3-7 8-7 0 4-3 7-8 7z"/><path d="M12 15c0-3-2.5-5.5-7-5.5 0 3 2.5 5.5 7 5.5z"/></svg></span>
+        <h3 id="seed-title">Designing a Data Garden</h3>
+        <p class="sub">Using Seed Libraries to talk about Data Sovereignty</p>
+        <p class="refuse"><b>Refusing</b>corporate ownership of biological and informational commons</p>
+        <button class="btn btn--sm" type="button" data-open="worksheets">Worksheet</button>
+      </div>
+      <div class="station-body">
+        <p class="lead">You’ve been tasked with creating a seed library for the FASoS community. Your job is to use the main principles of data sovereignty to create a sharing system for the seed library – one that honours consent, reciprocity, and community care.</p>
+        <p>Sovereignty is often considered the opposite of extraction. In both the seed and the data world, extraction involves data (or agricultural heritage) taken without consent and monetized, often through patents or the sale of data. It provides limited to no value to the originators of the data, who are often historically exploited community groups. On the other hand, seed (and data) sovereignty means that the originators remain in control of their own agricultural heritage (or data). They have the ability to decide if they wish to consent to sharing, if they wish to sell it, if they wish to keep it within their community, etc.</p>
+        <p>Many of the leading principles for data sovereignty come from Indigenous communities who work to protect their own communities’ data sovereignty -- the right to govern the collection, ownership, and application of data about their communities, lands, cultures, and resources in the way that they see fit. If you’re curious to learn more, check out the OCAP Principles, developed by the First Nations Information Governance Centre (<a href="https://fnigc.ca/ocap-training/" target="_blank" rel="noopener">https://fnigc.ca/ocap-training/</a>).</p>
+        <ul class="equiv">
+          <li><b>Seeds</b><span class="eq">=</span><span>Data</span></li>
+          <li><b>Patent/GMO</b><span class="eq">=</span><span>Proprietary platforms/pay-to-use</span></li>
+          <li><b>Seed exchange</b><span class="eq">=</span><span>Knowledge commons</span></li>
+        </ul>
+        <h4>Sovereignty Protocol Questions</h4>
+        <ul class="points">
+          <li>Who has the right to decide what seeds are included/what they’re used for/who can use them?</li>
+          <li>What seeds are included? Are there kinds of seeds that shouldn’t be included in this library? Will you include closed-practiced seeds, heirloom seeds, GMO seeds, invasive species, etc.?</li>
+          <li>How do we handle consent/attribution? How do we figure out who/where the seeds came from? How do we honour their heritage, origins, and/or donors?</li>
+          <li>If someone grows food from these seeds, what do they owe back to the community? What should they share in return/should they need to share something in return?</li>
+          <li>How do we balance openness and communal access with protection and care for the seeds and the seed library?</li>
+          <li>If someone donates seeds, what does freely given, informed, and ongoing consent look like in regards to the use of their seeds?</li>
+        </ul>
+        <div class="tasks">
+          <div class="card"><h4>Task 1:</h4><p style="margin:0">Brainstorm, discuss, and develop a sharing protocol with your team, using the questions provided (or others that you consider important). Include access labels (see below), necessary relationships to the seeds, permissions, and/or ceremony needs.</p></div>
+          <div class="card"><h4>Task 2:</h4><p style="margin:0">Use the provided seed packets as the basis of your library. Divide the seeds into appropriate individual-use mini seed packages (one to ten-ish seeds depending on size and plant) by cutting the envelopes in half, taping the side, and labelling them with name, origin story, planting instructions, and sovereignty info (who shared the seeds, the permissions to be applied, how to give back to the community/commons, etc.) and decorate the seeds as desired in a way that honours their heritage. Do research online for more information as appropriate.</p></div>
+        </div>
+        <h4>Create a seed access shorthand in this style from localcontext.org</h4>
+        <ul class="tags">
+          <li class="tag">Available to all = ?</li><li class="tag">Limited access = ?</li><li class="tag">Identity-based access = ?</li><li class="tag">Restricted = ?</li>
+        </ul>
+        <p style="margin-top:var(--space-6)">For this activity, as you go through the sovereignty protocol questions and develop your own sharing protocol for the seed library, consider how these principles should be used for your own data and the data of those you care about.</p>
+        <p>Consider what data sovereignty and true data consent practices could look like, if we applied the principles that we have used for this seed library. What would a world look like if we said no to extractive data usage and yes to data collection that we could freely consent to (or reject!) as we saw fit, instead of needing to accept ‘necessary cookies’ as the price of visiting a website or using an app?</p>
+        <details class="plan">
+          <summary>From the facilitation plan: discussion prompts</summary>
+          <ul class="points">
+            <li>What makes something "common" vs "private" or "sacred"?</li>
+            <li>How do we balance openness with protection?</li>
+            <li>What does "informed consent" really mean for seeds? For data?</li>
+            <li>Who is harmed when knowledge systems are extracted and enclosed?</li>
+            <li>What does it mean to be in "right relationship" with seeds? With data?</li>
+          </ul>
+        </details>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ================= BIBLIOGRAPHY (pale, continued) ================= -->
+<section class="section section--lime" id="bibliography" aria-labelledby="bib-title">
+  <div class="wrap">
+    <h2 id="bib-title">Bibliography</h2>
+    <p class="connect muted" style="margin-top:var(--space-3)">Sources referenced in the talk, slides and worksheets. <span class="gap">[to format in Chicago notes-bibliography style and verify]</span></p>
+    <ol class="bib">
+      <li>Ahmad, L., 2025. <a href="https://edgeeffects.net/solarpunk/" target="_blank" rel="noopener">https://edgeeffects.net/solarpunk/</a></li>
+      <li>Bono, F.; Wuyts, W.; Willems, E., 2024. <a href="https://pure.uva.nl/ws/files/234185093/3.Towardsacare-fullcirculareconomy.pdf" target="_blank" rel="noopener">Towards a care-full circular economy</a> <span class="gap">[confirm this PDF is the Bono et al. source]</span></li>
+      <li>Ghosh, 2016. <a href="https://press.uchicago.edu/ucp/books/book/chicago/G/bo22265507.html" target="_blank" rel="noopener">https://press.uchicago.edu/ucp/books/book/chicago/G/bo22265507.html</a></li>
+      <li>Hernandez, 2014. <a href="https://www.researchgate.net/publication/348277918_Crafting_Data_Stories" target="_blank" rel="noopener">Crafting Data Stories</a></li>
+      <li>Hoffman, 2028. <span class="gap">[year to check · full citation]</span></li>
+      <li>Horaniet Ibañez, Richter &amp; van Donkersgoed, 2023. <a href="https://nightingaledvs.com/from-the-historical-archive-to-the-citizens-visualizing-census-data-from-brill-street-in-1922/" target="_blank" rel="noopener">From the historical archive to the citizens: visualizing census data from Brill Street in 1922</a> (C2DH, Nightingale)</li>
+      <li>IOM (International Organization for Migration), 2026. Missing Migrants Project. <span class="gap">[link]</span></li>
+      <li>Keyes &amp; Cross, 2025. <span class="gap">[full citation]</span></li>
+      <li>Konstantinou, 2019. <a href="https://slate.com/technology/2019/01/hopepunk-cyberpunk-solarpunk-science-fiction-broken.html" target="_blank" rel="noopener">Slate</a></li>
+      <li>Lynall, G. “Solarpunk.” In <i>The Cambridge Companion to Literature and Climate</i>, edited by A. Johns-Putra and K. Sultzbach, 191–200. Cambridge Companions to Literature. Cambridge University Press, 2022. <a href="https://www.cambridge.org/core/books/abs/cambridge-companion-to-literature-and-climate/solarpunk/5C176333194647E6F82EE1C7E5B3EFC6" target="_blank" rel="noopener">Link</a></li>
+      <li>Page, T., 2025. <a href="https://link.springer.com/article/10.1057/s41286-025-00215-3" target="_blank" rel="noopener">https://link.springer.com/article/10.1057/s41286-025-00215-3</a></li>
+      <li>Ranawana, A. &amp; F. Settler, 2023. <a href="https://www.tandfonline.com/doi/full/10.1080/14755610.2021.2227308" target="_blank" rel="noopener">https://www.tandfonline.com/doi/full/10.1080/14755610.2021.2227308</a></li>
+      <li>Sanders, Isaac (@alltimeisaac), 2025. <span class="gap">[source to add]</span></li>
+      <li>Schuller, W. <a href="https://queensu.scholaris.ca/server/api/core/bitstreams/e419bc02-0377-4741-b8e5-30c3ded4cc48/content" target="_blank" rel="noopener">Queen's University</a> <span class="gap">[title, year]</span></li>
+      <li>Spathopoulou, A. &amp; I. Meier, 2023. <a href="https://www.researchgate.net/publication/376620247_Practising_refusal_as_relating_otherwise_engagements_with_knowledge_production_'activist'_praxis_and_borders" target="_blank" rel="noopener">Practising refusal as relating otherwise</a></li>
+      <li>Steinkopf-Frank. <a href="https://www.vice.com/en/article/solarpunk-is-not-about-pretty-aesthetics-its-about-the-end-of-capitalism/" target="_blank" rel="noopener">Solarpunk is not about pretty aesthetics. It's about the end of capitalism</a> (Vice) <span class="gap">[2021 in notes, 2022 on slide 9: confirm]</span></li>
+      <li>Vladis, Hopkins, &amp; Satyanarayan, 2020. <a href="https://vis.csail.mit.edu/pubs/data-crafting/" target="_blank" rel="noopener">Data Crafting</a></li>
+      <li>First Nations Information Governance Centre. OCAP® Principles. <a href="https://fnigc.ca/ocap-training/" target="_blank" rel="noopener">https://fnigc.ca/ocap-training/</a></li>
+      <li>Local Contexts. Traditional Knowledge &amp; Biocultural Labels. <span class="gap">[link · slide reads “localcontext.org”]</span></li>
+      <li>uxdesign.cc. <a href="https://uxdesign.cc/what-can-designers-learn-from-solarpunk-c5109a802ab3" target="_blank" rel="noopener">What can designers learn from solarpunk?</a></li>
+      <li>Library and Archives Canada, census record. <a href="https://central.bac-lac.gc.ca/.redirect?app=census&amp;id=80057143&amp;lang=eng&amp;ecopy=e011645260" target="_blank" rel="noopener">e011645260</a></li>
+      <li><span class="gap">[secondary references via Sanders: Benjamin 2019; Wynter 2003; Appadurai 1996; Polletta 2006; Boal 1979; Ahmed 2012; Tuck &amp; Yang 2012]</span></li>
+    </ol>
+    <h3 style="margin-top:var(--space-7)">Image credits</h3>
+    <ul class="bib" style="list-style:disc">
+      <li>Stefano Boeri Architetti, Liuzhou Forest City, 2017 (via <a href="https://parametric-architecture.com/biodiversity-in-the-city-liuzhou-forest-city-by-stefano-boeri-architetti/" target="_blank" rel="noopener">Parametric Architecture</a>). <span class="gap">[permission]</span></li>
+      <li>IBUKU, bamboo architecture, Bali (<a href="https://ibuku.com" target="_blank" rel="noopener">ibuku.com</a>). <span class="gap">[permission]</span></li>
+      <li>Commons city illustration (slide 14). <span class="gap">[artist · permission]</span></li>
+    </ul>
+  </div>
+</section>
+</main>
+
+<footer class="site section--forest band-top">
+  <div class="wrap row">
+    <div>
+      <a class="lockup" href="#top">Supported by <strong>The Plant</strong></a>
+      <p class="small muted" style="margin:var(--space-3) 0 0">Playground and Laboratory for New Technologies, FASoS, Maastricht University</p>
+    </div>
+    <p class="small muted" style="margin:0">Jay Simons · ‘No &amp;’ : A Forum on Technological Refusal · 6 February 2026</p>
+  </div>
+</footer>
+
+<!-- ================= MATERIALS DIALOG ================= -->
+<dialog id="materials" aria-labelledby="materials-title">
+  <div class="dlg-head">
+    <h2 id="materials-title">Workshop materials</h2>
+    <div class="tabs" role="tablist">
+      <button role="tab" id="tab-slides" aria-controls="panel-slides" data-tab="slides">Slides</button>
+      <button role="tab" id="tab-talk" aria-controls="panel-talk" data-tab="talk">Talk</button>
+      <button role="tab" id="tab-worksheets" aria-controls="panel-worksheets" data-tab="worksheets">Worksheets</button>
+    </div>
+    <button class="icon-btn" type="button" aria-label="Close" data-close>
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+
+  <div class="panel" role="tabpanel" id="panel-slides" aria-labelledby="tab-slides"><div id="slides-slot"></div></div>
+
+  <div class="panel script" role="tabpanel" id="panel-talk" aria-labelledby="tab-talk" hidden>
+    <div id="talk-video-slot"></div>
+    <h3>Introduction</h3>
+    <p>Hi everyone! Welcome to The Plant <span class="gap">[info about The Plant]</span>. Today, we're doing kind of an experimental workshop. It's an area of research that we've done some work in but that we're starting to develop a bit more seriously, and we figured it fit well with this conference. We'd like to thank the organizing team for making this possible - it's been a great couple of days, and I've really enjoyed the range of topics and discussions that have been had.</p>
+    <p>For today, we're taking a look at the '&amp;' part of 'no &amp;' - so often, disagreements, ideas, and protests start and end at no - no we don't want this candidate, no we don't want this technology, no we don't want this future. Refusal can be a radical act, and an important part of social movements, community care, and remaking (T. Page, 2025). It can also be a mode of engagement with the world around us, a way of practicing "decolonial ways of knowing," is an "embodied, situated, and relational [way] of meaning making" and is an important part of being in community and building social movements (Spathopoulou &amp; Meier, 2023; Ranawana &amp; Settler, 2023).</p>
+    <p>Though refusal is essential, it is of equal importance to pair each 'no' with a 'yes' - such as when we say 'no' to AI or to certain uses of AI, what are we saying 'yes' to? In our heads there's probably at least a vague idea, of saying 'yes' to critical thinking skills, writing skills, research skills, something like that; but the act of specifying and saying out loud what we're saying yes to gives us the opportunity to make that 'yes' tangible and actionable.</p>
+    <p>It gives us the opportunity to think, dream, reflect on, and imagine other possible futures that align with our values and hopes for the world.</p>
+    <h3>Why rehearse?</h3>
+    <p>(from @alltimeisaac | Isaac Sanders, UWashington) Research shows that</p>
+    <ul class="points">
+      <li>"most imagined futures reproduce existing power" (Benjamin, 2019; Wynter, 2003); whiteness, hierarchy, and extraction is assumed as the default neutral instead of an active creation through deliberate action</li>
+      <li>imagination is socially learned - what we consider to be 'realistic' is "shaped by repeated exposure to dominant narratives, institutions, and cultural repetoires" (Sanders, 2025; Appadurai, 1996; Polletta, 2006; Ghosh, 2016)</li>
+      <li>enacting change requires practice, not just critique. Change is more likely to be adopted when it can be practiced in a low-stakes, collective environment (Boal, 1979)</li>
+      <li>Collective decision making increases commitment (IKEA effect - we are more committed to systems or furniture that we build)</li>
+      <li>Care as infrastructure that centre relational accountability "outperform punitive or extractive models over time" (Sanders, 2025; Tronto, 2013; Kittay, 1999)</li>
+      <li>"Escaping dominant futurism requires new practices, not better intentions... repeated action within alternative structures [disrupt power]" (Sanders, 2025; Ahmed, 2012; Tuck &amp; Yang, 2012)</li>
+    </ul>
+    <p>Escaping dominant futurism is the focus of today - by practicing practical refusal skills in a low-key, hands-on, and collective environment, I hope that this experiment gives us the space to rehearse real ways that we can enact refusal and imagine new alternatives.</p>
+    <h3>Solarpunk</h3>
+    <p>[Video] It's actually a yogurt advertisement, but it uses the aesthetic of solarpunk in a way that's creative and hopeful. probably also a bit idealistic, but I think it's worth watching. <span class="gap">[video link]</span></p>
+    <ul class="points">
+      <li>Solarpunk as in the refusal of dystopia, of climate despair, and a refusal of dominant structures &amp; narratives by making us re-examine our world in a way that forefronts the constructed nature of the societal and political decisions that have built our current world.</li>
+      <li>"refuses the defeatist attitude of cyberpunk" (W. Schuller)</li>
+      <li>"a sustainable future rooted in communal self-reliance, justice, and care" (Ahmad, 2025), centered around renewable energy and living in community with each other and the world around us; where people and plant are prioritized over profit</li>
+      <li>Steinkopf-Frank’s in-depth analysis of the movement in which, among other things, she argues for solarpunk’s “inherently radical implications” and how it is imagining “an end to the global capitalist system that has resulted in the environmental destruction seen today” (Steinkopf-Frank, 2021).</li>
+      <li>solarpunk is “aspirational: They’re suggestions for the kind of science fiction or fantasy we <em>ought</em> to be writing” (Konstantinou, 2019).</li>
+    </ul>
+    <h3>Solarpunk commons mapping</h3>
+    <ul class="points">
+      <li>drawing a city, together! What kind of things do we value? To what do we want to say no? To what do we want to say yes?</li>
+      <li>what changes can we make now? in 5 years? in 20?</li>
+    </ul>
+  </div>
+
+  <div class="panel" role="tabpanel" id="panel-worksheets" aria-labelledby="tab-worksheets" hidden>
+    <ul class="ws-list" id="ws-list"></ul>
+    <p class="small muted" id="ws-canva" style="margin-top:var(--space-5)"></p>
+  </div>
+</dialog>
+
+<script>
+/* =====================================================================
+   EDIT HERE: links for the Materials menu. Empty "" shows a [placeholder].
+   SLIDES: for an embedded viewer, in Canva use Share → More → Embed and
+   paste the link ending in /view?embed into embedUrl.
+   ===================================================================== */
+const MATERIALS = {
+  slides: {
+    embedUrl: "",
+    viewUrl:  "https://canva.link/b4b2dnglbaurfkd"
+  },
+  talk: { videoEmbedUrl: "" },
+  worksheets: [
+    { title: "Repair Dating Profiles",   station: "st-repair", url: "" },   // e.g. "worksheets/repair-dating-profiles.pdf"
+    { title: "Slow Data Crafting",       station: "st-slow",   url: "" },
+    { title: "Designing a Data Garden",  station: "st-seed",   url: "" }
+  ]
+};
+
+(function(){
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const gap = t => `<span class="gap">[${t}]</span>`;
+
+  /* Slides */
+  const s = MATERIALS.slides;
+  document.getElementById('slides-slot').innerHTML =
+    (s.embedUrl ? `<div class="frame"><iframe src="${esc(s.embedUrl)}" title="Slides: Building a Solarpunk Commons" loading="lazy" allowfullscreen allow="fullscreen"></iframe></div>`
+                : `<p>${gap('embedded slide viewer: add the Canva embed link')}</p>`) +
+    (s.viewUrl ? `<p style="margin-top:var(--space-5)"><a class="btn" href="${esc(s.viewUrl)}" target="_blank" rel="noopener">Open the slides in Canva ↗</a></p>` : "");
+
+  /* Talk recording (optional) */
+  const v = MATERIALS.talk.videoEmbedUrl;
+  document.getElementById('talk-video-slot').innerHTML = v
+    ? `<div class="frame" style="margin-bottom:var(--space-6)"><iframe src="${esc(v)}" title="Talk recording" loading="lazy" allowfullscreen></iframe></div>` : "";
+
+  /* Worksheets */
+  document.getElementById('ws-list').innerHTML = MATERIALS.worksheets.map(w =>
+    `<li class="${w.station}"><span class="name"><span class="dot" aria-hidden="true"></span>${esc(w.title)}</span>${
+      w.url ? `<a class="btn btn--sm" href="${esc(w.url)}" target="_blank" rel="noopener">Download</a>` : gap('PDF to add')}</li>`).join("");
+  if (s.viewUrl) document.getElementById('ws-canva').innerHTML =
+    `<span class="connect">The worksheets are also the first pages of the <a href="${esc(s.viewUrl)}" target="_blank" rel="noopener">Canva file</a>.</span>`;
+
+  /* Dialog + tabs + deep links (#slides, #talk, #worksheets) */
+  const dlg = document.getElementById('materials');
+  const tabs = [...dlg.querySelectorAll('[data-tab]')];
+  function show(name){ tabs.forEach(b => { const on = b.dataset.tab === name; b.setAttribute('aria-selected', on); document.getElementById('panel-' + b.dataset.tab).hidden = !on; }); }
+  function open(name){ show(name); if (!dlg.open) dlg.showModal(); history.replaceState(null, "", "#" + name); }
+  function close(){ dlg.close(); history.replaceState(null, "", location.pathname + location.search); }
+  document.querySelectorAll('[data-open]').forEach(el => el.addEventListener('click', e => { e.preventDefault(); open(el.dataset.open); }));
+  tabs.forEach(b => b.addEventListener('click', () => open(b.dataset.tab)));
+  dlg.querySelector('[data-close]').addEventListener('click', close);
+  dlg.addEventListener('click', e => { if (e.target === dlg) close(); });
+  dlg.addEventListener('cancel', e => { e.preventDefault(); close(); });
+  const h = location.hash.slice(1); if (["slides","talk","worksheets"].includes(h)) open(h);
+
+  /* Mobile menu */
+  const mb = document.querySelector('.menu-btn'), mn = document.getElementById('mobileNav');
+  mb.addEventListener('click', () => { const o = mn.classList.toggle('open'); mb.setAttribute('aria-expanded', o); mb.setAttribute('aria-label', o ? 'Close menu' : 'Open menu'); });
+  mn.querySelectorAll('a').forEach(a => a.addEventListener('click', () => { mn.classList.remove('open'); mb.setAttribute('aria-expanded', false); }));
+
+  /* Theme toggle */
+  const tt = document.getElementById('themeToggle');
+  const label = () => tt.setAttribute('aria-label', document.documentElement.dataset.theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
+  label();
+  tt.addEventListener('click', () => {
+    const t = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+    document.documentElement.dataset.theme = t; try { localStorage.setItem('rl-theme', t); } catch(e){} label();
+  });
+
+  /* Current section in the pill nav */
+  const links = [...document.querySelectorAll('#pillNav a')];
+  const targets = links.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+  if ('IntersectionObserver' in window){
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(en => { if (en.isIntersecting){ links.forEach(a => a.setAttribute('aria-current', a.getAttribute('href') === '#' + en.target.id)); } });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    targets.forEach(t => io.observe(t));
+  }
+})();
+</script>
+</body>
+</html>

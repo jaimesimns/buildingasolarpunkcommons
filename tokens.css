@@ -1,0 +1,163 @@
+/* =====================================================================
+   tokens.css: design tokens for Building a Solarpunk Commons
+   Source of truth: style-guide.html (v1). Pages use these, never raw values.
+   ===================================================================== */
+:root{
+  /* ---------- 1. Primitive palette (from the Canva slides, tuned) ---------- */
+  --lime-100:   #F3FAE6;  /* pale reading surface            */
+  --lime-300:   #D6FFA8;  /* signature lime (slides)         */
+  --leaf-500:   #86BE63;  /* mid leaf green (slides)         */
+  --forest-700: #155A12;  /* deep forest (slides)            */
+  --forest-800: #0F3D0C;  /* ink on light surfaces           */
+  --forest-850: #14401A;  /* dark-mode raised surface        */
+  --forest-900: #0B260A;  /* dark-mode page                  */
+  --moss-600:   #3A6B2A;  /* secondary text on light         */
+  --moss-200:   #A9D58A;  /* secondary text on dark          */
+  --navy-900:   #1B1F4A;  /* outline ink (nav pill, frames)  */
+  --sun-400:    #FFB956;  /* apricot: fills only, never text on light */
+  --sun-800:    #8A4A00;  /* apricot-family text on light    */
+  --plum-300:   #D3A6EB;
+  --plum-500:   #9B51B6;  /* slide purple                    */
+  --plum-600:   #7A3A94;
+  --plum-700:   #6A2E84;
+  --sky-300:    #8FD3EE;
+  --sky-400:    #7CC6E4;
+  --sky-700:    #1D5C78;
+
+  /* ---------- 2. Typography ---------- */
+  --font-display: "Montserrat", "Avenir Next", "Segoe UI", sans-serif;
+  --font-body: "Atkinson Hyperlegible Next", "Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif;
+  --font-marker: "Gochi Hand", "Comic Neue", cursive;   /* stickers & labels only */
+
+  --weight-light: 300;
+  --weight-regular: 400;
+  --weight-semibold: 600;
+  --weight-extrabold: 800;
+
+  --text-xs:   0.8125rem;                        /* 13px  captions, credits  */
+  --text-sm:   0.9375rem;                        /* 15px  UI, nav            */
+  --text-base: 1.0625rem;                        /* 17px  body               */
+  --text-lg:   1.25rem;                          /* 20px  lead paragraph     */
+  --text-xl:   clamp(1.375rem, 1.1rem + 1vw, 1.75rem);   /* h3            */
+  --text-2xl:  clamp(1.75rem, 1.2rem + 2.2vw, 2.75rem);  /* h2 / light lead-in */
+  --text-display: clamp(2.75rem, 1.4rem + 5.6vw, 5.5rem); /* h1 extrabold   */
+
+  --leading-tight: 1.02;
+  --leading-snug: 1.2;
+  --leading-body: 1.6;
+  --tracking-display: -0.03em;
+  --tracking-caps: 0.08em;
+  --measure: 66ch;
+
+  /* ---------- 3. Space (4px base) ---------- */
+  --space-1: 0.25rem;  /*  4 */
+  --space-2: 0.5rem;   /*  8 */
+  --space-3: 0.75rem;  /* 12 */
+  --space-4: 1rem;     /* 16 */
+  --space-5: 1.5rem;   /* 24 */
+  --space-6: 2rem;     /* 32 */
+  --space-7: 3rem;     /* 48 */
+  --space-8: 4rem;     /* 64 */
+  --space-9: 6rem;     /* 96 */
+  --space-10: 8rem;    /* 128 */
+  --gutter: clamp(1.25rem, 4vw, 3rem);
+  --page-max: 1200px;
+
+  /* ---------- 4. Shape ---------- */
+  --radius-sm: 10px;     /* inputs, checkboxes          */
+  --radius-md: 18px;     /* cards                       */
+  --radius-lg: 32px;     /* feature cards (slide 14)    */
+  --radius-xl: 56px;     /* section bands               */
+  --radius-pill: 999px;  /* buttons, nav, tags          */
+  --border-thin: 1.5px;
+  --border: 2px;
+  --border-strong: 3px;
+
+  /* Elevation: one per element, never border + wide shadow */
+  --shadow-blob:   0 22px 28px -14px rgb(11 38 10 / 0.45);
+  --shadow-raised: 0 10px 22px -12px rgb(11 38 10 / 0.35);
+
+  /* ---------- 5. Motion ---------- */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-fast: 140ms;
+  --dur: 260ms;
+  --dur-slow: 900ms;
+
+  /* ---------- 6. Semantic: LIGHT (default) ---------- */
+  --color-bg: var(--lime-100);
+  --color-surface: #FFFFFF;
+  --color-text: var(--forest-800);
+  --color-text-muted: var(--moss-600);
+  --color-heading: var(--forest-700);
+  --color-outline: var(--navy-900);
+  --color-border: color-mix(in srgb, var(--forest-800) 22%, transparent);
+  --color-action: var(--forest-700);
+  --color-action-hover: var(--forest-800);
+  --color-on-action: var(--lime-300);
+  --color-accent: var(--sun-400);
+  --color-on-accent: var(--forest-800);
+  --color-link: var(--forest-700);
+  --color-focus: var(--plum-600);
+  --color-error: #A3271B;
+  --color-gap-bg: #FFF4DE;
+  --color-gap-border: var(--sun-800);
+  --color-gap-text: var(--sun-800);
+
+  /* Section surfaces (the slides alternate lime, forest and pale) */
+  --section-lime-bg: var(--lime-300);
+  --section-lime-text: var(--forest-800);
+  --section-lime-muted: var(--moss-600);
+  --section-forest-bg: var(--forest-700);
+  --section-forest-text: var(--lime-300);
+  --section-forest-muted: var(--moss-200);
+  --section-pale-bg: var(--lime-100);
+  --section-pale-text: var(--forest-800);
+  --section-pale-muted: var(--moss-600);
+
+  /* Stations: fill = large surfaces · on = text on fill · ink = text-safe on light */
+  --station-repair-fill: var(--plum-600);  --station-repair-on: var(--lime-100);  --station-repair-ink: var(--plum-700);
+  --station-slow-fill:   var(--sun-400);   --station-slow-on:   var(--forest-800); --station-slow-ink:   var(--sun-800);
+  --station-seed-fill:   var(--forest-700);--station-seed-on:   var(--lime-300);  --station-seed-ink:   var(--forest-700);
+
+  color-scheme: light;
+}
+
+/* ---------- 7. Semantic: DARK (from slides 14–16, forest night) ---------- */
+[data-theme="dark"]{
+  --color-bg: var(--forest-900);
+  --color-surface: var(--forest-850);
+  --color-text: var(--lime-300);
+  --color-text-muted: var(--moss-200);
+  --color-heading: var(--lime-300);
+  --color-outline: var(--lime-300);
+  --color-border: color-mix(in srgb, var(--lime-300) 24%, transparent);
+  --color-action: var(--lime-300);
+  --color-action-hover: #E6FFC9;
+  --color-on-action: var(--forest-900);
+  --color-accent: var(--sun-400);
+  --color-on-accent: var(--forest-900);
+  --color-link: var(--lime-300);
+  --color-focus: var(--plum-300);
+  --color-error: #FF9C8A;
+  --color-gap-bg: #2E2A10;
+  --color-gap-border: var(--sun-400);
+  --color-gap-text: var(--sun-400);
+
+  --section-lime-bg: var(--forest-850);
+  --section-lime-text: var(--lime-300);
+  --section-lime-muted: var(--moss-200);
+  --section-forest-bg: #082006;
+  --section-forest-text: var(--lime-300);
+  --section-forest-muted: var(--moss-200);
+  --section-pale-bg: var(--forest-900);
+  --section-pale-text: var(--lime-300);
+  --section-pale-muted: var(--moss-200);
+
+  --station-repair-fill: var(--plum-300);  --station-repair-on: var(--forest-900); --station-repair-ink: var(--plum-300);
+  --station-slow-fill:   var(--sun-400);   --station-slow-on:   var(--forest-900); --station-slow-ink:   var(--sun-400);
+  --station-seed-fill:   var(--leaf-500);  --station-seed-on:   var(--forest-900); --station-seed-ink:   var(--leaf-500);
+
+  --shadow-blob:   0 22px 28px -14px rgb(0 0 0 / 0.6);
+  --shadow-raised: 0 10px 22px -12px rgb(0 0 0 / 0.55);
+  color-scheme: dark;
+}
