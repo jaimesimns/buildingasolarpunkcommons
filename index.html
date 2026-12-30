@@ -214,6 +214,10 @@ code{font-family:ui-monospace,"SF Mono",Menlo,monospace; font-size:0.9em}
 .grade{display:flex; flex-wrap:wrap; gap:var(--space-2); list-style:none; padding:0; margin:var(--space-3) 0 0}
 .grade li{display:flex; align-items:center; gap:var(--space-2); padding:var(--space-2) var(--space-3) var(--space-2) var(--space-2); border-radius:var(--radius-pill); background:var(--color-surface); font-size:var(--text-sm)}
 .grade b{display:grid; place-items:center; inline-size:28px; block-size:28px; border-radius:50%; background:var(--st-fill); color:var(--st-on); font-family:var(--font-display)}
+.ws-preview{margin:var(--space-7) 0 0; max-inline-size:34rem}
+.ws-preview img{inline-size:100%; block-size:auto; border-radius:var(--radius-sm); box-shadow:var(--shadow-raised); background:#fff; transition:transform var(--dur) var(--ease-out)}
+.ws-preview a:hover img{transform:translateY(-2px)}
+.ws-preview figcaption{display:flex; flex-wrap:wrap; align-items:center; gap:var(--space-3); margin-top:var(--space-4)}
 details.plan{margin-top:var(--space-6); border-top:var(--border-thin) dashed var(--color-border); padding-top:var(--space-4)}
 details.plan summary{cursor:pointer; font-family:var(--font-display); font-weight:var(--weight-semibold); color:var(--st-ink)}
 details.plan[open] summary{margin-bottom:var(--space-4)}
@@ -332,7 +336,7 @@ footer.site .row{display:flex; flex-wrap:wrap; gap:var(--space-5); justify-conte
     <figure class="blob-figure" style="color:var(--fg)">
       <div class="blob blob--b">
         <span class="gap">[IBUKU bamboo architecture photo · images/ibuku.png]</span>
-        <img src="images/ibuku.png" alt="Multi-storey bamboo building surrounded by jungle" onerror="this.remove()">
+        <img src="images/ibuku.webp" alt="Multi-storey bamboo building surrounded by jungle" onerror="this.remove()">
       </div>
       <figcaption class="figure-caption">The bamboo architecture of <a href="https://ibuku.com" target="_blank" rel="noopener"><b>IBUKU</b></a> in Bali, Indonesia</figcaption>
     </figure>
@@ -493,7 +497,7 @@ footer.site .row{display:flex; flex-wrap:wrap; gap:var(--space-5); justify-conte
         <h3 id="repair-title">Repair Dating Profiles</h3>
         <p class="sub">Right to Repair: Building a ‘Care-Full’ Circular Economy</p>
         <p class="refuse"><b>Refusing</b>the culture of disposability and planned obsolescence</p>
-        <button class="btn btn--sm" type="button" data-open="worksheets">Worksheet</button>
+        <a class="btn btn--sm" href="images/Solarpunk%20Futures%20Worksheets.pdf" download="Repair Dating Profiles worksheet.pdf">Worksheet download</a>
       </div>
       <div class="station-body">
         <p class="lead">You've entered a repair café filled with broken objects - each one waiting for someone to care enough to fix it rather than throw it away. Your job is to give one of these objects a voice by creating a "repair profile" for it, like a dating profile but for finding the right repair advice and helpers.</p>
@@ -510,6 +514,10 @@ footer.site .row{display:flex; flex-wrap:wrap; gap:var(--space-5); justify-conte
           <li><b>A</b>10 - 30 minutes</li><li><b>B</b>30 - 60 minutes</li><li><b>C</b>60 - 120 minutes</li><li><b>D</b>120+ minutes</li>
         </ul>
         <p class="small muted" style="margin-top:var(--space-5)">Subtitle idea from Bono, F.; Wuyts, W.; Willems, E., 2024</p>
+        <figure class="ws-preview">
+          <a href="images/Solarpunk%20Futures%20Worksheets.pdf" target="_blank" rel="noopener"><img src="images/worksheet-repair.webp" alt="The Repair Dating Profiles worksheet (PDF, one page)" loading="lazy" width="1241" height="1754"></a>
+          <figcaption><a class="btn btn--sm btn--station" href="images/Solarpunk%20Futures%20Worksheets.pdf" download="Repair Dating Profiles worksheet.pdf">Worksheet download</a><span class="small muted">PDF · 1 page · 94 KB</span></figcaption>
+        </figure>
       </div>
     </article>
 
@@ -520,7 +528,7 @@ footer.site .row{display:flex; flex-wrap:wrap; gap:var(--space-5); justify-conte
         <h3 id="slow-title">Slow Data Crafting</h3>
         <p class="sub">Physicalizing Data as a way to Humanize our Datasets</p>
         <p class="refuse"><b>Refusing</b>algorithmic abstraction and extractive data practices</p>
-        <button class="btn btn--sm" type="button" data-open="worksheets">Worksheet</button>
+        <a class="btn btn--sm" href="images/Solarpunk%20Futures%20Worksheets%20(1).pdf" download="Slow Data Crafting worksheet.pdf">Worksheet download</a>
       </div>
       <div class="station-body">
         <p class="lead">You’re part of a team of data care researchers from the year 2039, tasked with finding a way to rehumanize quantitative datasets from 2014. Part of your job is refusing <em>data violence</em> - the potential for uncritical ‘big data’ analyses to reduce people and their humanity to numbers and statistics (Hoffman, 2028; Keyes &amp; Cross, 2025).</p>
@@ -542,6 +550,10 @@ footer.site .row{display:flex; flex-wrap:wrap; gap:var(--space-5); justify-conte
         <p>The dataset includes columns for month reported, number of deceased, total deceased and missing, number of survivors, number of women, number of men, number of children, cause of death, country of origin, location of death, and migration route. This is a selection of all available columns, which also originally included coordinates, date, continent, information provider, and quality of data accuracy.</p>
         <p>Data for US-Mexico border crossings was excluded due to quantity (approx. 372 lines, almost entirely of individual deaths).</p>
         <p class="small muted">Examples on the worksheet: (a) Boston Weather by Gaurau P; (b) Ten Hours in Boston by Yue D; (c) Screen Time by Weather by Artemisia L; (d) Highs and Lows by Serena B. (Vladis, Hopkins, &amp; Satyanarayan, 2020). Luxembourg Population Data, Brill St., 1922. (Horaniet Ibañez, Richter &amp; van Donkersgoed, 2023).</p>
+        <figure class="ws-preview">
+          <a href="images/Solarpunk%20Futures%20Worksheets%20(1).pdf" target="_blank" rel="noopener"><img src="images/worksheet-slow-data.webp" alt="The Slow Data Crafting worksheet (PDF, one page)" loading="lazy" width="1241" height="1754"></a>
+          <figcaption><a class="btn btn--sm btn--station" href="images/Solarpunk%20Futures%20Worksheets%20(1).pdf" download="Slow Data Crafting worksheet.pdf">Worksheet download</a><span class="small muted">PDF · 1 page · 680 KB</span></figcaption>
+        </figure>
       </div>
     </article>
 
@@ -552,7 +564,7 @@ footer.site .row{display:flex; flex-wrap:wrap; gap:var(--space-5); justify-conte
         <h3 id="seed-title">Designing a Data Garden</h3>
         <p class="sub">Using Seed Libraries to talk about Data Sovereignty</p>
         <p class="refuse"><b>Refusing</b>corporate ownership of biological and informational commons</p>
-        <button class="btn btn--sm" type="button" data-open="worksheets">Worksheet</button>
+        <a class="btn btn--sm" href="images/Solarpunk%20Futures%20Worksheets%20(2).pdf" download="Designing a Data Garden worksheet.pdf">Worksheet download</a>
       </div>
       <div class="station-body">
         <p class="lead">You’ve been tasked with creating a seed library for the FASoS community. Your job is to use the main principles of data sovereignty to create a sharing system for the seed library – one that honours consent, reciprocity, and community care.</p>
@@ -592,6 +604,10 @@ footer.site .row{display:flex; flex-wrap:wrap; gap:var(--space-5); justify-conte
             <li>What does it mean to be in "right relationship" with seeds? With data?</li>
           </ul>
         </details>
+        <figure class="ws-preview">
+          <a href="images/Solarpunk%20Futures%20Worksheets%20(2).pdf" target="_blank" rel="noopener"><img src="images/worksheet-data-garden.webp" alt="The Designing a Data Garden worksheet (PDF, one page)" loading="lazy" width="1241" height="1754"></a>
+          <figcaption><a class="btn btn--sm btn--station" href="images/Solarpunk%20Futures%20Worksheets%20(2).pdf" download="Designing a Data Garden worksheet.pdf">Worksheet download</a><span class="small muted">PDF · 1 page · 106 KB</span></figcaption>
+        </figure>
       </div>
     </article>
   </div>
@@ -716,9 +732,9 @@ const MATERIALS = {
   },
   talk: { videoEmbedUrl: "" },
   worksheets: [
-    { title: "Repair Dating Profiles",   station: "st-repair", url: "" },   // e.g. "worksheets/repair-dating-profiles.pdf"
-    { title: "Slow Data Crafting",       station: "st-slow",   url: "" },
-    { title: "Designing a Data Garden",  station: "st-seed",   url: "" }
+    { title: "Repair Dating Profiles",   station: "st-repair", url: "images/Solarpunk%20Futures%20Worksheets.pdf" },
+    { title: "Slow Data Crafting",       station: "st-slow",   url: "images/Solarpunk%20Futures%20Worksheets%20(1).pdf" },
+    { title: "Designing a Data Garden",  station: "st-seed",   url: "images/Solarpunk%20Futures%20Worksheets%20(2).pdf" }
   ]
 };
 
