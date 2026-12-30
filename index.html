@@ -138,8 +138,17 @@ code{font-family:ui-monospace,"SF Mono",Menlo,monospace; font-size:0.9em}
 .blob-caption{position:absolute; inset:0; inline-size:100%; block-size:100%; pointer-events:none; overflow:visible}
 .blob-caption text{font-family:var(--font-display); font-size:3.3px; fill:currentColor}
 .blob-figure figcaption.plain{display:none; font-size:var(--text-xs); margin-top:var(--space-3); color:var(--mut)}
+/* Yellow credit (requested). On light lime, a thin forest outline keeps it legible. */
+.blob-caption text.credit-yellow{fill:var(--sun-400); font-weight:var(--weight-extrabold); stroke:var(--forest-800); stroke-width:0.45px; paint-order:stroke; stroke-linejoin:round}
+.blob-figure figcaption.plain.credit-yellow{color:var(--sun-400); font-weight:var(--weight-extrabold); -webkit-text-stroke:0; text-shadow:0 0 1px var(--forest-800), 0 0 1px var(--forest-800), 0 0 1px var(--forest-800)}
+[data-theme="dark"] .blob-caption text.credit-yellow{stroke:none}
+[data-theme="dark"] .blob-figure figcaption.plain.credit-yellow{text-shadow:none}
 @media (max-width:520px){ .blob-caption{display:none} .blob-figure figcaption.plain{display:block} }
 .figure-caption{font-size:var(--text-xs); color:var(--mut); margin-top:var(--space-4)}
+.comic{margin:var(--space-8) 0 0}
+.comic-frame{display:grid; place-items:center; min-block-size:12rem; background:var(--color-surface); border-radius:var(--radius-md); overflow:hidden; box-shadow:var(--shadow-raised)}
+.comic-frame img{inline-size:100%; block-size:auto}
+.comic-frame:has(img) .gap{display:none}
 
 /* ===== Stickers ===== */
 .sticker{display:inline-grid; place-items:center; inline-size:var(--size,120px); aspect-ratio:1; color:var(--color-accent); transition:transform var(--dur-slow) var(--ease-out)}
@@ -287,14 +296,14 @@ footer.site .row{display:flex; flex-wrap:wrap; gap:var(--space-5); justify-conte
       <div class="hero-art">
         <figure class="blob-figure">
           <div class="blob">
-            <span class="gap">[commons city illustration · slide 14 · images/commons-city.jpg]</span>
-            <img src="images/commons-city.jpg" alt="[alt text: watercolour illustration of a solarpunk city with solar roofs, gardens and a river]" onerror="this.remove()">
+            <span class="gap">[commons city illustration · images/commons-city.png]</span>
+            <img src="images/commons-city.png" alt="Watercolour illustration of a solarpunk city: glass towers with solar panels and roof gardens, a river with boats, a domed building, trees, gardens and people outdoors" onerror="this.remove()">
           </div>
           <svg class="blob-caption" viewBox="0 0 120 100" aria-hidden="true">
             <path id="capHero" d="M36,99.6 C60,101.2 92,92 110.5,64" fill="none"/>
-            <text><textPath href="#capHero" startOffset="4%">[artist credit · title, year]</textPath></text>
+            <text class="credit-yellow"><textPath href="#capHero" startOffset="4%">Dustin Jacobus, 2023.</textPath></text>
           </svg>
-          <figcaption class="plain">[artist credit · title, year]</figcaption>
+          <figcaption class="plain credit-yellow">Dustin Jacobus, 2023.</figcaption>
         </figure>
         <span class="sticker" aria-hidden="true"><svg viewBox="0 0 100 100"><g stroke="currentColor" stroke-width="15"><path d="M50 4v92M4 50h92M17.5 17.5l65 65M82.5 17.5l-65 65"/></g></svg></span>
         <span class="marker-label" aria-hidden="true">a commons?</span>
@@ -322,8 +331,8 @@ footer.site .row{display:flex; flex-wrap:wrap; gap:var(--space-5); justify-conte
     </div>
     <figure class="blob-figure" style="color:var(--fg)">
       <div class="blob blob--b">
-        <span class="gap">[IBUKU bamboo architecture photo · slide 7 · images/ibuku.jpg]</span>
-        <img src="images/ibuku.jpg" alt="Multi-storey bamboo building surrounded by jungle" onerror="this.remove()">
+        <span class="gap">[IBUKU bamboo architecture photo · images/ibuku.png]</span>
+        <img src="images/ibuku.png" alt="Multi-storey bamboo building surrounded by jungle" onerror="this.remove()">
       </div>
       <figcaption class="figure-caption">The bamboo architecture of <a href="https://ibuku.com" target="_blank" rel="noopener"><b>IBUKU</b></a> in Bali, Indonesia</figcaption>
     </figure>
@@ -352,7 +361,7 @@ footer.site .row{display:flex; flex-wrap:wrap; gap:var(--space-5); justify-conte
   <div class="wrap split">
     <figure class="blob-figure" style="color:var(--fg)">
       <div class="blob">
-        <span class="gap">[Liuzhou Forest City rendering · slide 6 · images/forest-city.jpg]</span>
+        <span class="gap">[Liuzhou Forest City rendering · images/forest-city.jpg]</span>
         <img src="images/forest-city.jpg" alt="Rendering of a city whose towers are covered in trees and plants" onerror="this.remove()">
       </div>
       <figcaption class="figure-caption">Stefano Boeri’s <a href="https://parametric-architecture.com/biodiversity-in-the-city-liuzhou-forest-city-by-stefano-boeri-architetti/" target="_blank" rel="noopener"><b>Forest City in Liuzhou, China</b></a> (2017)</figcaption>
@@ -390,9 +399,15 @@ footer.site .row{display:flex; flex-wrap:wrap; gap:var(--space-5); justify-conte
             <footer>— Jay Springett</footer>
           </blockquote>
           <p class="small muted">Early literary influences of solarpunk include Ursula K. Leguin's <i>The Dispossessed</i>, Octavia Butler's <i>The Parable of the Sower</i>, and current examples include Becky Chambers' <i>Monk and Robot</i> series</p>
-          <p class="small"><span class="gap">[optional: solarpunk artwork from slide 9 (Jessica Woulfe, Imperial Boy) and the comic by Lemon, @TheLemonaut (slides 11–13), with permission]</span></p>
         </div>
       </div>
+      <figure class="comic">
+        <a href="https://fenestrate.net/imprints/solarpunkrealismdystopia/solarpunkrealismdystopia.pdf?ref=newsletter.themightymindsclub.com" target="_blank" rel="noopener" class="comic-frame">
+          <span class="gap">[Lemon comic image · images/lemon-comic.png]</span>
+          <img src="images/lemon-comic.png" alt="Comic by Lemon: hand-drawn panels with a character explaining realistic, grounded solarpunk, asking “What is solarpunk for?” and contrasting cyberpunk wrecking bad old systems with solarpunk building new, better ones" loading="lazy" onerror="this.remove()">
+        </a>
+        <figcaption class="figure-caption">Comic by Lemon, <a href="https://fenestrate.net/imprints/solarpunkrealismdystopia/solarpunkrealismdystopia.pdf?ref=newsletter.themightymindsclub.com" target="_blank" rel="noopener"><b>@TheLemonaut</b></a></figcaption>
+      </figure>
     </div>
   </div>
 </section>
@@ -470,7 +485,6 @@ footer.site .row{display:flex; flex-wrap:wrap; gap:var(--space-5); justify-conte
 <section class="section section--pale" id="stations" aria-labelledby="stations-title">
   <div class="wrap">
     <h2 id="stations-title"><span class="lead-in">Three</span><span class="display display--md">refusal stations</span></h2>
-    <p class="connect muted" style="margin-top:var(--space-4)">Each station pairs a refusal with an alternative. The worksheets are under Slides, talk &amp; worksheets.</p>
 
     <!-- REPAIR -->
     <article class="station st-repair" id="repair" aria-labelledby="repair-title">
@@ -614,9 +628,10 @@ footer.site .row{display:flex; flex-wrap:wrap; gap:var(--space-5); justify-conte
     </ol>
     <h3 style="margin-top:var(--space-7)">Image credits</h3>
     <ul class="bib" style="list-style:disc">
-      <li>Stefano Boeri Architetti, Liuzhou Forest City, 2017 (via <a href="https://parametric-architecture.com/biodiversity-in-the-city-liuzhou-forest-city-by-stefano-boeri-architetti/" target="_blank" rel="noopener">Parametric Architecture</a>). <span class="gap">[permission]</span></li>
-      <li>IBUKU, bamboo architecture, Bali (<a href="https://ibuku.com" target="_blank" rel="noopener">ibuku.com</a>). <span class="gap">[permission]</span></li>
-      <li>Commons city illustration (slide 14). <span class="gap">[artist · permission]</span></li>
+      <li>Stefano Boeri Architetti, Liuzhou Forest City, 2017 (via <a href="https://parametric-architecture.com/biodiversity-in-the-city-liuzhou-forest-city-by-stefano-boeri-architetti/" target="_blank" rel="noopener">Parametric Architecture</a>).</li>
+      <li>IBUKU, bamboo architecture, Bali (<a href="https://ibuku.com" target="_blank" rel="noopener">ibuku.com</a>).</li>
+      <li>Dustin Jacobus, 2023. Commons city illustration.</li>
+      <li>Lemon, <a href="https://fenestrate.net/imprints/solarpunkrealismdystopia/solarpunkrealismdystopia.pdf?ref=newsletter.themightymindsclub.com" target="_blank" rel="noopener">@TheLemonaut</a>. Comic.</li>
     </ul>
   </div>
 </section>
